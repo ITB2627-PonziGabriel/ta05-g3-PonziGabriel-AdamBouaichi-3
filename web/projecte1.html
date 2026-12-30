@@ -1,48 +1,154 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Proyecto 1 · Pizza Holográfica · Pizza Holográfica</title>
-<link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Holographic Pizza · Portfolio</title>
+  <meta name="description" content="This portfolio: a 3D pizza where every slice opens an area of work.">
+  <meta name="author" content="Gabriel Ponzi, Adam Bouaichi">
+  <meta name="theme-color" content="#02050b">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Holographic Pizza · Portfolio">
+  <meta property="og:description" content="This portfolio: a 3D pizza where every slice opens an area of work.">
+  <meta property="og:image" content="img/projects/p1-slice.webp">
+  <meta property="og:locale" content="en">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Scripts clásicos con defer: funcionan también al abrir el archivo con file:// -->
+  <script src="js/data.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/detail.js" defer></script>
 </head>
 <body>
-<a class="skip" href="#contenido">Saltar al contenido</a>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 
+<!-- ================= CABECERA (igual en todas las páginas) ================= -->
 <header class="site-header">
-  <a class="logo" href="index.html" aria-label="Pizza Holográfica · inicio">
+  <a class="logo" href="index.html" aria-label="Pizza·Holo, home" data-i18n-attr="aria-label:logo.label">
     <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
       <path d="M5 15C17 4 31 4 43 15L24 44Z"/><path d="M5 15C17 8 31 8 43 15" stroke-opacity=".6"/>
       <circle cx="19" cy="20" r="3"/><circle cx="29" cy="21" r="2.4"/><circle cx="24" cy="30" r="2.6"/>
     </svg>
     <span>PIZZA<b>·</b>HOLO</span>
   </a>
-  <nav aria-label="Principal"><ul><li><a href="index.html">Inicio</a></li><li><a href="projectes.html">Proyectos</a></li><li><a href="projecte1.html" aria-current="page">Proyecto 1</a></li><li><a href="projecte2.html">Proyecto 2</a></li><li><a href="index.html#contacto">Contacto</a></li></ul></nav>
+  <nav aria-label="Main" data-i18n-attr="aria-label:nav.main">
+    <ul>
+      <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+      <li><a href="projectes.html" data-i18n="nav.projects">Projects</a></li>
+      <li><a href="projecte1.html" aria-current="page" data-i18n="nav.p1">Project 1</a></li>
+      <li><a href="projecte2.html" data-i18n="nav.p2">Project 2</a></li>
+      <li><a href="index.html#contact" data-i18n="nav.contact">Contact</a></li>
+    </ul>
+  </nav>
+  <fieldset class="lang">
+    <legend class="sr-only" data-i18n="lang.label">Language</legend>
+    <button type="button" lang="en" aria-label="EN, English" aria-pressed="true">EN</button>
+    <button type="button" lang="es" aria-label="ES, español" aria-pressed="false">ES</button>
+    <button type="button" lang="ca" aria-label="CA, català" aria-pressed="false">CA</button>
+  </fieldset>
 </header>
 
-<main id="contenido" class="page">
-  <div class="wrap">
-    <p class="breadcrumb"><a href="index.html">Inicio</a> / <a href="projectes.html">Proyectos</a> / Proyecto 1</p>
-    <h1>Proyecto 1 · Pizza Holográfica</h1>
-    <p class="lead">Portfolio interactivo con una pizza holográfica de siete porciones: cada una abre una categoría de trabajo.</p>
-    <div class="detalle-grid">
-      <div class="detalle-main">
-        <div class="gallery"><figure class="shot" style="--h:190" role="img" aria-label="Captura de ejemplo: Pizza Holográfica 1"><div class="shot-bar"><i></i><i></i><i></i></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg><span>CAPTURA 1280×720</span></figure><figure class="shot" style="--h:215" role="img" aria-label="Captura de ejemplo: Pizza Holográfica 2"><div class="shot-bar"><i></i><i></i><i></i></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg><span>CAPTURA 1280×720</span></figure><figure class="shot" style="--h:240" role="img" aria-label="Captura de ejemplo: Pizza Holográfica 3"><div class="shot-bar"><i></i><i></i><i></i></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg><span>CAPTURA 1280×720</span></figure></div>
-        <h3>Descripción</h3>
-        <p>Sustituye este texto por la descripción detallada del proyecto: objetivo, proceso, decisiones de diseño y resultados.</p>
-        <p class="more"><a class="btn-neon" href="index.html">← Volver a la pizza</a> <a class="btn-neon orange" href="projecte2.html">Ver el otro proyecto ▸</a></p>
-      </div>
-      <aside class="ficha" aria-label="Ficha técnica"><h3>Ficha técnica</h3><dl><div><dt>Año</dt><dd>2026</dd></div><div><dt>Rol</dt><dd>Diseño y desarrollo</dd></div><div><dt>Stack</dt><dd>HTML · CSS · JS</dd></div><div><dt>Estado</dt><dd>Finalizado</dd></div></dl><ul class="tags-l"><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>SVG</li><li>Canvas</li></ul></aside>
+<!-- Los textos salen de PROJECTS[0] (js/data.js) -->
+<main id="main" class="detail" data-project="0">
+  <header class="detail-head">
+    <nav class="crumbs" aria-label="You are here" data-i18n-attr="aria-label:detail.path">
+      <ol>
+        <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+        <li><a href="projectes.html" data-i18n="nav.projects">Projects</a></li>
+        <li aria-current="page" id="d-crumb">Holographic Pizza</li>
+      </ol>
+    </nav>
+    <p class="eyebrow" id="d-cat">Web Development · Academic project</p>
+    <h1 id="d-title">Holographic Pizza</h1>
+    <p class="lead" id="d-lead">This portfolio: a 3D pizza where every slice opens an area of work.</p>
+  </header>
+
+  <!-- Carrusel: flechas en pantalla y en el teclado -->
+  <section class="gallery" id="gallery" aria-label="Gallery" data-i18n-attr="aria-label:detail.gallery">
+    <figure>
+      <img id="shot" src="img/projects/p1-slice.webp" alt="A slice lifted off the pizza" width="1280" height="720" fetchpriority="high">
+      <figcaption id="shot-text" aria-live="polite">Image 1 of 3 · A slice lifted off the pizza</figcaption>
+    </figure>
+    <button class="nav-btn prev" id="shotPrev" type="button" aria-label="Previous image" data-i18n-attr="aria-label:detail.prevshot">‹</button>
+    <ul class="dots" id="dots">
+      <li><button class="dot" type="button" aria-label="Image 1 of 3" aria-current="true"></button></li>
+      <li><button class="dot" type="button" aria-label="Image 2 of 3" aria-current="false"></button></li>
+      <li><button class="dot" type="button" aria-label="Image 3 of 3" aria-current="false"></button></li>
+    </ul>
+    <button class="nav-btn next" id="shotNext" type="button" aria-label="Next image" data-i18n-attr="aria-label:detail.nextshot">›</button>
+  </section>
+
+  <section class="panel tabs" id="d-tabs" aria-labelledby="tabs-title">
+    <h2 class="sr-only" id="tabs-title" data-i18n="detail.tabs">Project details</h2>
+    <div class="tablist" role="tablist" aria-label="Project details" data-i18n-attr="aria-label:detail.tabs">
+      <button type="button" role="tab" id="t-text" aria-controls="p-text" aria-selected="true" data-i18n="detail.description">Description</button>
+      <button type="button" role="tab" id="t-process" aria-controls="p-process" aria-selected="false" data-i18n="detail.process">Process</button>
+      <button type="button" role="tab" id="t-results" aria-controls="p-results" aria-selected="false">Results</button>
     </div>
-  </div>
+    <div class="tabpanel" role="tabpanel" id="p-text" aria-labelledby="t-text" tabindex="0">
+      <p id="d-text">Seven slices, seven areas of work. Pick one and it lifts off the table in 3D while its content opens beside it; the glass opens the contact form. Every page fits the window, so there is nothing to scroll.</p>
+      <p class="result" id="d-result"><strong>Measured result: </strong>No page scroll at six screen sizes, from phone to Full HD.</p>
+    </div>
+    <div class="tabpanel" role="tabpanel" id="p-process" aria-labelledby="t-process" tabindex="0" hidden><ol class="steps" id="d-process">
+      <li>Measure every slice on the artwork and store its outline as an SVG polygon.</li>
+      <li>Stack canvas copies along the Z axis to give the slice real thickness.</li>
+      <li>Size the scene from the free height, so image and polygons always match.</li>
+      <li>Move long content into tabs, a carousel, pages and dialogs.</li>
+    </ol></div>
+    <div class="tabpanel" role="tabpanel" id="p-results" aria-labelledby="t-results" tabindex="0" hidden>
+      <table id="d-results">
+        <caption>Home page, before and after the redesign</caption>
+        <thead>
+          <tr><th scope="col">Check</th><th scope="col">Before</th><th scope="col">Now</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Height at 1920×1080</th><td>3875 px</td><td>1080 px</td></tr>
+          <tr><th scope="row">Height at 1366×768</th><td>3459 px</td><td>768 px</td></tr>
+          <tr><th scope="row">Height at 390×844</th><td>4483 px</td><td>844 px</td></tr>
+          <tr><th scope="row">W3C HTML errors</th><td>4</td><td>0</td></tr>
+          <tr><th scope="row">Main image</th><td>2.7 MB</td><td>262 KB</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <aside class="panel ficha" aria-labelledby="sheet-title">
+    <h2 id="sheet-title" data-i18n="detail.sheet">Tech sheet</h2>
+    <dl class="sheet" id="d-sheet">
+      <dt>Year</dt><dd>2026</dd>
+      <dt>Assignment</dt><dd>TA05 · ITB</dd>
+      <dt>Team</dt><dd>2 people</dd>
+      <dt>Hosting</dt><dd>GitHub Pages</dd>
+    </dl>
+    <div id="d-tags">
+      <ul class="tags-l" aria-label="Technologies">
+        <li>HTML5</li>
+        <li>CSS3</li>
+        <li>JavaScript</li>
+        <li>SVG</li>
+        <li>Canvas</li>
+      </ul>
+    </div>
+  </aside>
+
+  <nav class="pn" aria-label="More projects" data-i18n-attr="aria-label:detail.nav">
+    <a class="btn-neon ghost" id="d-prev" href="projectes.html?project=notes-wiki" rel="prev"><span data-i18n="detail.prev">Previous</span> <b>Course Notes Wiki</b></a>
+    <a class="btn-neon" href="index.html" data-i18n="detail.back">Back to the pizza</a>
+    <a class="btn-neon ghost" id="d-next" href="projecte2.html" rel="next"><span data-i18n="detail.next">Next</span> <b>Real-time IoT Panel</b></a>
+  </nav>
 </main>
 
+<!-- ================= PIE (igual en todas las páginas; los datos salen de js/data.js) ================= -->
 <footer class="site-footer">
-  <div class="wrap foot-grid">
-    <div><p class="foot-brand">PIZZA<b>·</b>HOLO</p><p>Portfolio interactivo · Práctica TA05</p></div>
-    <nav aria-label="Pie de página"><ul><li><a href="index.html">Inicio</a></li><li><a href="projectes.html">Proyectos</a></li><li><a href="projecte1.html" aria-current="page">Proyecto 1</a></li><li><a href="projecte2.html">Proyecto 2</a></li><li><a href="index.html#contacto">Contacto</a></li></ul></nav>
-    <p class="legal">© 2026 Pizza Holográfica. HTML5 · CSS3 · JavaScript sin librerías.</p>
-  </div>
+  <p>© 2026 <span data-profile="name">Gabriel Ponzi &amp; Adam Bouaichi</span><span class="course"> · <span data-i18n="footer.course">TA05 · ITB</span></span></p>
+  <nav aria-label="Links" data-i18n-attr="aria-label:footer.links">
+    <ul id="social">
+      <li><a href="https://github.com/ITB2627-PonziGabriel/ta05-g3-PonziGabriel-AdamBouaichi-3">Repository</a></li>
+      <li><a href="https://www.itb.cat/">ITB</a></li>
+    </ul>
+  </nav>
 </footer>
+<noscript><p class="noscript">This portfolio needs JavaScript turned on.</p></noscript>
 </body>
 </html>
