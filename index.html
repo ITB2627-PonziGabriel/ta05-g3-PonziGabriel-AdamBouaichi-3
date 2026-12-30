@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio · Pizza Holográfica</title>
+<meta name="description" content="Portfolio interactivo con una pizza holográfica: cada porción es una categoría de proyectos.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a class="skip" href="#detalle-portfolio">Saltar al contenido</a>
+
+<!-- ================= CABECERA ================= -->
+<header class="site-header">
+  <a class="logo" href="index.html" aria-label="Pizza Holográfica · inicio">
+    <!-- Logo holográfico: porción con corteza y pepperonis -->
+    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+      <path d="M5 15C17 4 31 4 43 15L24 44Z"/>
+      <path d="M5 15C17 8 31 8 43 15" stroke-opacity=".6"/>
+      <circle cx="19" cy="20" r="3"/><circle cx="29" cy="21" r="2.4"/><circle cx="24" cy="30" r="2.6"/>
+    </svg>
+    <span>PIZZA<b>·</b>HOLO</span>
+  </a>
+  <nav aria-label="Principal">
+    <ul>
+      <li><a href="index.html" aria-current="page">Inicio</a></li>
+      <li><a href="projectes.html">Proyectos</a></li>
+      <li><a href="projecte1.html">Proyecto 1</a></li>
+      <li><a href="projecte2.html">Proyecto 2</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ================= ESCENARIO DE LA PIZZA (ancho 100 %, proporción 4:3) ================= -->
+  <section class="stage" id="stage" aria-label="Pizza holográfica interactiva">
+    <h1 class="sr-only">Portfolio · Pizza Holográfica</h1>
+
+    <!-- Escena base: la ruta de la imagen se define en CONFIG (script.js) -->
+    <img class="bg" id="bg" alt="Pizza holográfica de siete porciones junto a un vaso holográfico con pajita" draggable="false">
+
+    <!-- Huecos que dejan las porciones al salir -->
+    <svg class="layer" id="holes" viewBox="0 0 1000 750" aria-hidden="true"></svg>
+
+    <!-- Porción 3D flotante -->
+    <div class="scene3d" aria-hidden="true">
+      <div class="shadow3d"></div>
+      <div class="fly" id="fly"><div class="bob"><div id="stack"></div></div></div>
+    </div>
+
+    <div class="aura" aria-hidden="true"><div class="glow"></div><div class="beam"></div><div class="ring"></div><div class="ring r2"></div></div>
+
+    <!-- Vaso: resplandor al pasar el ratón (canvas creado en script.js) y anillo de "seleccionado" -->
+    <div class="glass-ring" aria-hidden="true"><i></i><i></i><i></i></div>
+
+    <!-- Zonas clicables: 7 porciones + vaso (contacto) -->
+    <svg class="layer" id="hits" viewBox="0 0 1000 750"></svg>
+
+    <!-- Panel lateral de ingredientes -->
+    <aside class="panel" id="panel" aria-live="polite" aria-label="Resumen de la sección">
+      <h2>INGREDIENTES</h2>
+      <div class="p-sub">
+        <button class="nav-btn" id="pPrev" type="button" aria-label="Sección anterior">‹</button>
+        <div class="sub" id="pSub"></div>
+        <button class="nav-btn" id="pNext" type="button" aria-label="Sección siguiente">›</button>
+      </div>
+      <div class="items" id="pItems"></div>
+      <div class="p-actions">
+        <button class="btn" id="pMore" type="button">↓ Ver detalle</button>
+        <button class="btn orange" id="pBack" type="button">↺ Devolver</button>
+      </div>
+    </aside>
+
+    <div class="tip" id="tip" role="tooltip"></div>
+    <div class="hint">// Selecciona una porción · el vaso lleva a contacto</div>
+
+    <div class="loader" id="loader"><span>Cargando escena</span><i></i></div>
+    <div class="err" id="err" role="alert"></div>
+  </section>
+
+  <!-- ================= DETALLE DINÁMICO (se rellena desde script.js) ================= -->
+  <section id="detalle-portfolio" aria-labelledby="detalle-titulo">
+    <p class="sr-only" id="detalle-status" role="status"></p>
+    <div class="wrap" id="detalle-body"></div>
+  </section>
+
+  <!-- ================= CONTACTO ================= -->
+  <section id="contacto" aria-labelledby="contacto-titulo">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow">00 · Comms</p>
+        <h2 id="contacto-titulo" tabindex="-1">Contacto</h2>
+        <p class="lead">¿Tienes un proyecto en mente? Cuéntamelo y te respondo en menos de 48 horas.</p>
+      </header>
+
+      <div class="contact-grid">
+        <!-- Validación HTML5 (required + pattern) + feedback en tiempo real desde script.js -->
+        <form id="contactForm" action="#" method="post" autocomplete="on">
+          <div class="field">
+            <label for="c-nombre">Nombre <abbr title="obligatorio">*</abbr></label>
+            <input id="c-nombre" name="nombre" type="text" required minlength="2" maxlength="60"
+                   pattern="[A-Za-zÀ-ÖØ-öø-ÿ' \-]{2,60}" autocomplete="name" placeholder="Tu nombre y apellidos"
+                   aria-describedby="c-nombre-msg">
+            <p class="msg" id="c-nombre-msg"></p>
+          </div>
+
+          <div class="field">
+            <label for="c-email">Email <abbr title="obligatorio">*</abbr></label>
+            <!-- pattern estricto: exige @ y un dominio con punto (ej. nombre@dominio.com) -->
+            <input id="c-email" name="email" type="email" required maxlength="80"
+                   pattern="[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}" autocomplete="email" inputmode="email"
+                   placeholder="nombre@dominio.com" aria-describedby="c-email-msg">
+            <p class="msg" id="c-email-msg"></p>
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <label for="c-tel">Teléfono <small>(opcional)</small></label>
+              <input id="c-tel" name="telefono" type="tel" pattern="\+?[0-9][0-9 ]{7,13}[0-9]" maxlength="18"
+                     autocomplete="tel" inputmode="tel" placeholder="+34 600 123 456" aria-describedby="c-tel-msg">
+              <p class="msg" id="c-tel-msg"></p>
+            </div>
+            <div class="field">
+              <label for="c-asunto">Asunto <abbr title="obligatorio">*</abbr></label>
+              <select id="c-asunto" name="asunto" required aria-describedby="c-asunto-msg">
+                <option value="">Elige un asunto…</option>
+                <option>Propuesta de proyecto</option>
+                <option>Colaboración</option>
+                <option>Oferta de trabajo</option>
+                <option>Duda o consulta</option>
+              </select>
+              <p class="msg" id="c-asunto-msg"></p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="c-mensaje">Mensaje <abbr title="obligatorio">*</abbr></label>
+            <textarea id="c-mensaje" name="mensaje" rows="6" required minlength="20" maxlength="600"
+                      placeholder="Cuéntame qué necesitas (mínimo 20 caracteres)" aria-describedby="c-mensaje-msg"></textarea>
+            <p class="msg" id="c-mensaje-msg"></p>
+            <p class="count" id="c-count" aria-hidden="true">0 / 600</p>
+          </div>
+
+          <div class="field check">
+            <label class="chk"><input id="c-priv" name="privacidad" type="checkbox" required aria-describedby="c-priv-msg">
+              <span>Acepto que se usen estos datos para responder a mi mensaje. <abbr title="obligatorio">*</abbr></span></label>
+            <p class="msg" id="c-priv-msg"></p>
+          </div>
+
+          <div class="form-foot">
+            <button class="btn-neon" id="c-send" type="submit">Enviar mensaje ▸</button>
+            <div class="progress" aria-hidden="true"><i id="c-bar"></i></div>
+            <span class="progress-txt" id="c-progress">0 / 5 campos correctos</span>
+          </div>
+          <p class="form-status" id="c-status" role="status"></p>
+        </form>
+
+        <aside class="ficha" aria-label="Datos de contacto">
+          <h3>Canal directo</h3>
+          <dl>
+            <div><dt>Respuesta</dt><dd>&lt; 48 horas</dd></div>
+            <div><dt>Modalidad</dt><dd>Remoto / híbrido</dd></div>
+            <div><dt>Idiomas</dt><dd>Castellano · Inglés</dd></div>
+            <div><dt>Disponibilidad</dt><dd>Proyectos y colaboraciones</dd></div>
+          </dl>
+          <p class="note">Todos los campos marcados con * son obligatorios. El formulario es una simulación: no se envía ningún dato.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= PIE ================= -->
+<footer class="site-footer">
+  <div class="wrap foot-grid">
+    <div>
+      <p class="foot-brand">PIZZA<b>·</b>HOLO</p>
+      <p>Portfolio interactivo · Práctica TA05</p>
+    </div>
+    <nav aria-label="Pie de página">
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="projectes.html">Proyectos</a></li>
+        <li><a href="projecte1.html">Proyecto 1</a></li>
+        <li><a href="projecte2.html">Proyecto 2</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+    <p class="legal">© 2026 Pizza Holográfica. HTML5 · CSS3 · JavaScript sin librerías.</p>
+  </div>
+</footer>
+
+<!-- ================= DOCK FLOTANTE (position: fixed) ================= -->
+<nav class="dock" id="dock" aria-label="Navegación rápida del portfolio">
+  <button class="chip restore" id="btnRestore" type="button">↺ Restaurar pizza</button>
+</nav>
+
+<!-- ================= DETALLE RÁPIDO (modal) ================= -->
+<div class="scrim" id="scrim"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <h3 id="mTitle"></h3>
+  <div class="tags" id="mTags"></div>
+  <p id="mText"></p>
+  <div class="row">
+    <a class="btn orange" id="mLink" href="#">Abrir proyecto ▸</a>
+    <button class="btn" id="mClose" type="button">Cerrar</button>
+  </div>
+</div>
+
+<noscript><p style="color:#8fe9ff;text-align:center">Este portfolio necesita JavaScript activado.</p></noscript>
+<script src="script.js"></script>
+</body>
+</html>

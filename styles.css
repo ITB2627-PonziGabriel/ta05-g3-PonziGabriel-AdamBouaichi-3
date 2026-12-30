@@ -1,0 +1,365 @@
+/* =====================================================================
+   PIZZA HOLOGRÁFICA · estilos
+   Índice:  1 Base y accesibilidad · 2 Cabecera y pie · 3 Escenario (pizza)
+            4 Hueco y zonas clicables · 5 Vaso interactivo · 6 Porción 3D
+            7 Aura · 8 Panel lateral · 9 Dock flotante · 10 Modal
+            11 Detalle dinámico (tarjetas, ficha, botones) · 12 Contacto
+            13 Carga/error · 14 Páginas internas · 15 Responsive
+   ===================================================================== */
+
+/* ---------- 1. Base y accesibilidad ---------- */
+:root{
+  --cyan:#27f0ff; --blue:#19a8ff; --orange:#ff8a1f; --ink:#e8f6ff; --muted:#8fb6d6;
+  --bg:#02050b; --panel:rgba(5,22,50,.78); --ok:#3dff9a; --bad:#ff4d6d;
+  --pad:clamp(1rem,3vw,2.5rem);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}                                  /* scroll suave; [id]{scroll-margin-top} compensa la cabecera fija */
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Rajdhani","Orbitron","Segoe UI",system-ui,sans-serif;
+  font-size:1rem;line-height:1.5;min-height:100vh}            /* sin overflow:hidden ni centrado: scroll natural */
+img,svg{max-width:100%}
+button{touch-action:manipulation}
+a{color:var(--cyan)}
+.wrap{width:min(1240px,100% - 2*var(--pad));margin-inline:auto}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:.5rem;top:-4rem;z-index:200;background:var(--cyan);color:#021019;padding:.5rem 1rem;font-weight:700;transition:top .2s}
+.skip:focus{top:.5rem}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+[id]{scroll-margin-top:5rem}
+
+/* ---------- 2. Cabecera y pie ---------- */
+.site-header{position:sticky;top:0;z-index:60;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:.5rem 1.5rem;padding:.65rem var(--pad);
+  background:linear-gradient(180deg,rgba(2,8,20,.94),rgba(2,8,20,.8));
+  border-bottom:1px solid rgba(39,240,255,.3);box-shadow:0 8px 30px rgba(0,0,0,.55);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:#aef6ff;font-weight:700;letter-spacing:.24em;
+  font-size:1.25rem;text-shadow:0 0 12px rgba(39,240,255,.9)}
+.logo b{color:var(--orange);text-shadow:0 0 10px rgba(255,138,31,.9)}
+.logo svg{width:2.3rem;height:2.3rem;filter:drop-shadow(0 0 6px #27f0ff) drop-shadow(0 0 14px rgba(255,138,31,.7));
+  animation:holo 3.4s ease-in-out infinite}
+@keyframes holo{50%{filter:drop-shadow(0 0 10px #27f0ff) drop-shadow(0 0 22px rgba(255,138,31,.95));transform:translateY(-2px)}}
+.site-header nav ul,.site-footer nav ul{display:flex;flex-wrap:wrap;gap:.3rem;list-style:none;margin:0;padding:0}
+.site-header nav a{display:block;padding:.4rem .85rem;text-decoration:none;color:#9fdcff;text-transform:uppercase;
+  letter-spacing:.14em;font-size:.9rem;border:1px solid transparent;transition:.2s}
+.site-header nav a:hover,.site-header nav a:focus-visible,.site-header nav a[aria-current="page"]{
+  color:#fff;border-color:var(--cyan);background:rgba(39,240,255,.12);box-shadow:0 0 14px rgba(39,240,255,.55)}
+
+.site-footer{margin-top:4rem;padding:2.2rem 0 6.5rem;                      /* padding inferior: deja sitio al dock flotante */
+  border-top:1px solid rgba(39,240,255,.3);background:linear-gradient(180deg,rgba(3,12,30,.6),#010308);
+  color:var(--muted);font-size:.95rem}
+.foot-grid{display:grid;grid-template-columns:1fr auto;gap:1.2rem 3rem;align-items:start}
+.foot-brand{margin:0;color:#aef6ff;font-weight:700;letter-spacing:.24em;font-size:1.15rem}
+.foot-brand b{color:var(--orange)}
+.site-footer p{margin:.2rem 0}
+.site-footer nav a{color:#9fdcff;text-decoration:none;padding:.2rem .5rem;border-bottom:1px solid transparent}
+.site-footer nav a:hover{border-color:var(--orange);color:#fff}
+.legal{grid-column:1/-1;border-top:1px solid rgba(39,240,255,.15);padding-top:1rem;font-size:.85rem}
+
+/* ---------- 3. Escenario (pizza) ----------
+   Ocupa el 100 % del ancho. aspect-ratio 4/3 = proporción de la imagen (1448×1086), por eso
+   los polígonos SVG (viewBox 1000×750) siguen coincidiendo con el dibujo a cualquier tamaño. */
+.stage{
+  position:relative; width:100%; aspect-ratio:4/3;
+  container-type:size; font-size:max(9px,.82vw);              /* el texto interno escala con el ancho */
+  user-select:none; -webkit-user-select:none; overflow:hidden; background:#000;
+}
+.stage > *{position:absolute}
+.bg{inset:0;width:100%;height:100%;display:block;-webkit-user-drag:none}
+svg.layer{inset:0;width:100%;height:100%}
+
+/* ---------- 4. Hueco de la porción y zonas clicables ---------- */
+.hole-g{opacity:0;transition:opacity .45s}
+.hole-g.on{opacity:1}
+.hole-tex{fill:url(#plate)}                                   /* parche de mesa metálica real, no negro sólido */
+.hole-tint{fill:rgba(25,110,200,.30);mix-blend-mode:screen}
+.hole-glow{fill:none;stroke:rgba(39,240,255,.35);stroke-width:14;stroke-linejoin:round;filter:blur(3px)}
+.hole-ring{fill:none;stroke:rgba(39,240,255,.55);stroke-width:1.5;stroke-dasharray:4 5;vector-effect:non-scaling-stroke}
+
+.hit{fill:transparent;stroke:transparent;stroke-width:2;vector-effect:non-scaling-stroke;cursor:pointer;
+  stroke-linejoin:round;transition:fill .2s,stroke .2s,filter .2s;outline:none}
+.hit:hover,.hit:focus-visible,.hit.hot{
+  fill:rgba(39,240,255,.10);stroke:var(--cyan);
+  filter:drop-shadow(0 0 5px #00e5ff) drop-shadow(0 0 14px rgba(0,200,255,.9))}
+.tip{pointer-events:none;z-index:30;padding:.45em .9em;font-size:1.25em;letter-spacing:.12em;text-transform:uppercase;
+  background:rgba(3,14,34,.88);border:1px solid var(--cyan);color:var(--cyan);
+  box-shadow:0 0 14px rgba(39,240,255,.55),inset 0 0 10px rgba(39,240,255,.18);
+  clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));
+  opacity:0;transition:opacity .15s;white-space:nowrap;left:0;top:0}
+.tip.on{opacity:1}
+.hint{left:50%;bottom:3.2%;transform:translateX(-50%);z-index:15;letter-spacing:.3em;font-size:1.05em;text-transform:uppercase;
+  color:rgba(120,210,255,.75);text-shadow:0 0 8px rgba(39,240,255,.5);pointer-events:none;white-space:nowrap;transition:opacity .4s}
+.open .hint,.glass-on .hint{opacity:0}
+
+/* ---------- 5. Vaso interactivo (acceso a contacto) ----------
+   El vaso NO se mueve: .glass-glow es una copia exacta de sus píxeles (canvas) puesta encima,
+   que se ilumina con brillo + resplandor cian/naranja al hover. */
+.hit-glass:hover,.hit-glass:focus-visible,.hit-glass.hot{
+  fill:rgba(39,240,255,.07);stroke:var(--cyan);
+  filter:drop-shadow(0 0 4px #27f0ff) drop-shadow(0 0 14px rgba(255,138,31,.9))}
+.glass-glow{pointer-events:none;z-index:3;opacity:0;transition:opacity .25s;mix-blend-mode:screen;
+  filter:brightness(1.5) saturate(1.4) drop-shadow(0 0 6px #27f0ff) drop-shadow(0 0 22px rgba(255,138,31,.9))}
+.glass-hot .glass-glow{opacity:1}
+.glass-on .glass-glow{opacity:.55}
+/* anillo holográfico pulsante en la base del vaso (estado "seleccionado") */
+.glass-ring{left:15.6%;top:52.9%;width:19.5%;height:14%;transform:translate(-50%,-50%);z-index:3;pointer-events:none;
+  opacity:0;transition:opacity .4s}
+.glass-on .glass-ring{opacity:1}
+.glass-ring i{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(39,240,255,.9);
+  box-shadow:0 0 16px rgba(39,240,255,.9),inset 0 0 16px rgba(39,240,255,.45);animation:gring 2.2s ease-out infinite}
+.glass-ring i:nth-child(2){border-color:rgba(255,138,31,.9);box-shadow:0 0 16px rgba(255,138,31,.85),inset 0 0 14px rgba(255,138,31,.4);animation-delay:-.73s}
+.glass-ring i:nth-child(3){animation-delay:-1.46s}
+@keyframes gring{0%{transform:scale(.55);opacity:.95}100%{transform:scale(1.18);opacity:0}}
+
+/* ---------- 6. Porción flotante (3D real: capas apiladas en Z). Fija, sin seguir al cursor ---------- */
+.scene3d{inset:0;perspective:105cqw;perspective-origin:50% 45%;pointer-events:none;z-index:5}
+.scene3d > *{position:absolute}
+.fly{display:none;transform-style:preserve-3d}
+.fly .bob,.fly .stk{position:absolute;inset:0;transform-style:preserve-3d}
+.fly .bob{animation:bobz 3.6s ease-in-out infinite}
+.fly .l{position:absolute;inset:0;width:100%;height:100%;display:block;transform:translateZ(calc(var(--z)*var(--k,1)*1px))}
+.fly .l.glow{filter:drop-shadow(0 0 5px rgba(255,170,70,.95)) drop-shadow(0 0 16px rgba(255,110,10,.75))}
+@keyframes bobz{50%{transform:translateZ(calc(var(--k,1)*18px))}}
+.shadow3d{left:66.6%;top:34%;width:25%;height:6%;pointer-events:none;transform:translate(-50%,-50%);
+  background:radial-gradient(ellipse at center,rgba(0,0,0,.65),rgba(0,0,0,0) 70%);filter:blur(5px);
+  opacity:0;transition:opacity .5s;animation:shadowp 3.6s ease-in-out infinite}
+.open .shadow3d{opacity:1;transition:opacity .8s .6s}
+@keyframes shadowp{50%{width:22.5%;opacity:.7}}
+
+/* ---------- 7. Aura naranja/cian ---------- */
+.aura{left:66.6%;top:21.9%;width:26%;height:30%;transform:translate(-50%,-50%);z-index:4;pointer-events:none;opacity:0;transition:opacity .5s}
+.open .aura{opacity:1;transition:opacity .8s .55s}
+.aura .glow{position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,130,30,.38) 0%,rgba(255,90,0,.16) 35%,rgba(0,200,255,.10) 55%,transparent 70%)}
+.aura .beam{position:absolute;left:36%;width:28%;bottom:50%;height:180%;
+  background:repeating-linear-gradient(90deg,rgba(255,170,70,0) 0 3px,rgba(255,170,70,.35) 3px 4px),
+             linear-gradient(to top,rgba(255,140,40,.55),rgba(255,110,20,0));
+  -webkit-mask-image:linear-gradient(to top,#000,transparent);mask-image:linear-gradient(to top,#000,transparent);filter:blur(.6px)}
+.aura .ring{position:absolute;left:4%;width:92%;top:28%;height:44%;border-radius:50%;
+  border:2px solid rgba(255,150,40,.85);box-shadow:0 0 16px rgba(255,110,0,.8),inset 0 0 16px rgba(255,110,0,.4);
+  animation:pulse 2.8s ease-in-out infinite}
+.aura .ring.r2{left:14%;width:72%;top:34%;height:32%;border-color:rgba(39,240,255,.8);
+  box-shadow:0 0 14px rgba(0,220,255,.8),inset 0 0 14px rgba(0,220,255,.35);animation-delay:-1.4s}
+@keyframes pulse{50%{transform:scale(1.07);opacity:.65}}
+
+/* ---------- 8. Panel lateral INGREDIENTES ---------- */
+.panel{left:80.2%;top:10.5%;width:18.6%;max-height:79%;z-index:20;display:flex;flex-direction:column;
+  padding:1.1em 1.1em .9em;border:1.5px solid var(--blue);
+  background:linear-gradient(180deg,rgba(6,32,72,.72),rgba(3,12,34,.86));
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  box-shadow:0 0 18px rgba(25,168,255,.75),0 0 46px rgba(25,168,255,.3),inset 0 0 22px rgba(25,168,255,.25);
+  clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px));
+  opacity:0;visibility:hidden;transform:perspective(900px) translateX(48px) rotateY(-6deg);transform-origin:100% 50%;
+  transition:opacity .45s,transform .6s cubic-bezier(.2,.8,.2,1),visibility 0s .6s}
+.open .panel{opacity:1;visibility:visible;transform:perspective(900px) rotateY(-6deg);transition-delay:.35s,.35s,0s}
+.panel::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(120,220,255,.05) 0 1px,transparent 1px 3px)}
+.panel h2{margin:0;text-align:center;font-size:1.5em;letter-spacing:.07em;white-space:nowrap;font-weight:600;color:#8fe9ff;
+  text-shadow:0 0 10px rgba(39,240,255,.8)}
+.p-sub{display:flex;align-items:center;justify-content:space-between;gap:.4em;margin:.2em 0 .6em;
+  padding-bottom:.6em;border-bottom:1px solid rgba(39,240,255,.35)}
+.p-sub .sub{flex:1;text-align:center;color:var(--orange);font-size:1.05em;letter-spacing:.16em;text-transform:uppercase;
+  text-shadow:0 0 8px rgba(255,138,31,.7);line-height:1.2}
+.nav-btn{font:inherit;cursor:pointer;flex:none;width:1.9em;height:1.9em;display:grid;place-items:center;line-height:1;
+  font-size:1.15em;color:var(--cyan);background:transparent;border:1px solid rgba(39,240,255,.5);transition:.2s}
+.nav-btn:hover,.nav-btn:focus-visible{background:rgba(39,240,255,.16);box-shadow:0 0 12px rgba(39,240,255,.7);outline:none}
+.items{overflow:auto;flex:1;scrollbar-width:thin;scrollbar-color:var(--blue) transparent}
+.item{display:grid;grid-template-columns:2.6em 1fr;gap:.8em;padding:.75em 0;border-bottom:1px solid rgba(39,240,255,.2);cursor:pointer}
+.item:hover .ico{box-shadow:0 0 16px rgba(39,240,255,.85),inset 0 0 8px rgba(39,240,255,.4)}
+.item .ico{width:2.6em;height:2.6em;display:grid;place-items:center;border-radius:50%;transition:box-shadow .2s;
+  border:1.5px solid var(--cyan);box-shadow:0 0 10px rgba(39,240,255,.5),inset 0 0 8px rgba(39,240,255,.3);color:var(--cyan)}
+.item svg{width:1.45em;height:1.45em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.item b{display:block;overflow-wrap:anywhere;hyphens:auto;font-size:1.1em;letter-spacing:.07em;text-transform:uppercase;line-height:1.15}
+.item p{margin:.2em 0 .45em;color:var(--muted);font-size:.98em;line-height:1.3}
+.btn{font:inherit;cursor:pointer;color:var(--cyan);background:transparent;border:1px solid rgba(39,240,255,.7);
+  padding:.28em .8em;font-size:.9em;letter-spacing:.14em;text-transform:uppercase;transition:.2s;text-decoration:none;display:inline-block}
+.btn:hover,.btn:focus-visible{background:rgba(39,240,255,.16);box-shadow:0 0 12px rgba(39,240,255,.7);outline:none}
+.btn.orange{color:var(--orange);border-color:rgba(255,138,31,.8)}
+.btn.orange:hover,.btn.orange:focus-visible{background:rgba(255,138,31,.15);box-shadow:0 0 12px rgba(255,138,31,.7)}
+.p-actions{display:flex;gap:.5em;margin-top:.8em}
+.p-actions .btn{flex:1;padding:.5em .3em;text-align:center}
+
+/* ---------- 9. Dock flotante: fijo en la parte inferior de la VENTANA, por encima del contenido ---------- */
+.dock{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:50;
+  display:flex;align-items:center;gap:.4rem;max-width:calc(100vw - 16px);overflow-x:auto;scrollbar-width:none;
+  padding:.45rem .6rem;font-size:clamp(11px,.85vw,14px);
+  background:rgba(3,14,34,.72);border:1px solid rgba(39,240,255,.35);box-shadow:0 8px 30px rgba(0,0,0,.6),0 0 22px rgba(39,240,255,.18);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.dock::-webkit-scrollbar{display:none}
+.chip{font:inherit;cursor:pointer;display:flex;flex:none;gap:.55em;align-items:baseline;white-space:nowrap;
+  padding:.35em .75em;font-size:1em;letter-spacing:.1em;text-transform:uppercase;
+  color:rgba(150,225,255,.9);background:transparent;border:1px solid rgba(39,240,255,.3);transition:.2s}
+.chip .n{color:var(--orange);font-weight:700}
+.chip:hover,.chip.hot,.chip:focus-visible{border-color:var(--cyan);color:#fff;background:rgba(39,240,255,.14);
+  box-shadow:0 0 12px rgba(39,240,255,.55);outline:none}
+.chip.on{border-color:var(--orange);color:#fff;background:rgba(255,138,31,.16);box-shadow:0 0 12px rgba(255,138,31,.6)}
+.chip.glass{border-style:dashed}
+.chip.restore{display:none;color:var(--orange);border-color:rgba(255,138,31,.65);margin-left:.3em}
+.dock.has-sel .chip.restore{display:flex}
+
+/* ---------- 10. Modal de detalle rápido (fijo en la ventana) ---------- */
+.scrim{position:fixed;inset:0;z-index:90;background:rgba(1,6,16,.6);opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+.scrim.on{opacity:1;visibility:visible;transition-delay:0s}
+.modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-46%);width:min(92vw,560px);z-index:100;padding:1.6rem 1.8rem;
+  background:linear-gradient(180deg,rgba(6,32,72,.96),rgba(3,12,34,.98));border:1.5px solid var(--cyan);
+  box-shadow:0 0 30px rgba(39,240,255,.55),inset 0 0 26px rgba(39,240,255,.2);
+  clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px));
+  opacity:0;visibility:hidden;transition:opacity .3s,transform .4s,visibility 0s .4s}
+.modal.on{opacity:1;visibility:visible;transform:translate(-50%,-50%);transition-delay:0s}
+.modal h3{margin:0 0 .2rem;font-size:1.8rem;letter-spacing:.1em;color:#8fe9ff;text-transform:uppercase}
+.modal .tags{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0 1rem}
+.modal .tags span{font-size:.9rem;color:var(--orange);border:1px solid rgba(255,138,31,.6);padding:.1rem .7rem;letter-spacing:.1em}
+.modal p{margin:0 0 1.2rem;font-size:1.15rem;line-height:1.45;color:#cfe6f7}
+.modal .row{display:flex;gap:.8rem;justify-content:flex-end}
+.modal .btn{font-size:.9rem;padding:.4rem 1rem}
+
+/* ---------- 11. Detalle dinámico (debajo de la pizza) ---------- */
+#detalle-portfolio{padding:3.5rem 0 1rem}
+#detalle-body.fx > *{animation:rise .55s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.sec-head{margin-bottom:1.6rem}
+.eyebrow{margin:0 0 .3rem;color:var(--orange);letter-spacing:.3em;text-transform:uppercase;font-size:.9rem;text-shadow:0 0 8px rgba(255,138,31,.6)}
+.sec-head h2,.detalle-main h3{margin:0 0 .6rem;color:#aef6ff;text-shadow:0 0 14px rgba(39,240,255,.55);letter-spacing:.08em;text-transform:uppercase}
+.sec-head h2{font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.1}
+.detalle-main h3{font-size:1.3rem;margin-top:2rem}
+.lead{font-size:1.2rem;color:#cfe6f7;max-width:62ch;margin:.2rem 0 1rem}
+.highlights{list-style:none;margin:0 0 .5rem;padding:0;display:grid;gap:.5rem}
+.highlights li{padding-left:1.6rem;position:relative;color:#bcd9ee}
+.highlights li::before{content:"◆";position:absolute;left:0;color:var(--cyan);text-shadow:0 0 8px var(--cyan);font-size:.8rem;top:.25rem}
+.detalle-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:2rem;align-items:start}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.4rem;margin-top:1rem}
+.card{display:flex;flex-direction:column;background:var(--panel);border:1px solid rgba(39,240,255,.35);
+  box-shadow:0 0 18px rgba(25,168,255,.18);transition:transform .25s,box-shadow .25s,border-color .25s;
+  animation:rise .55s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i,0)*90ms)}   /* backwards: al acabar vuelve al CSS normal y el :hover puede elevar la tarjeta */
+.card{position:relative}
+.card::after{content:"";position:absolute;left:0;right:0;top:100%;height:8px}   /* mismo truco anti-parpadeo que en .btn-neon */
+.card:hover{transform:translateY(-5px);border-color:var(--orange);box-shadow:0 12px 36px rgba(0,0,0,.5),0 0 24px rgba(255,138,31,.35)}
+.card-body{display:flex;flex-direction:column;gap:.6rem;padding:1.1rem 1.2rem 1.3rem;flex:1}
+.card h3{margin:0;font-size:1.25rem;letter-spacing:.06em;text-transform:uppercase;color:#fff}
+.card p{margin:0;color:var(--muted)}
+.card p.lead-s{color:var(--orange);font-weight:600;letter-spacing:.04em}
+.card .btn-neon{margin-top:auto;align-self:flex-start}
+.tags-l{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;margin:.2rem 0 .4rem;padding:0}
+.tags-l li{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan);border:1px solid rgba(39,240,255,.45);padding:.05rem .6rem;background:rgba(39,240,255,.06)}
+
+/* placeholders de capturas con estética neón */
+.shot{margin:0;position:relative;aspect-ratio:16/9;overflow:hidden;--c:hsl(var(--h,190) 100% 62%);border-bottom:1px solid rgba(39,240,255,.3);
+  background:radial-gradient(120% 90% at 18% 8%,hsl(var(--h,190) 100% 45% / .55),transparent 60%),
+             radial-gradient(90% 90% at 92% 100%,hsl(calc(var(--h,190) + 70) 100% 50% / .45),transparent 60%),#04101f}
+.shot::before{content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 22px),
+             repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 22px)}
+.shot-bar{position:relative;display:flex;gap:.3rem;padding:.4rem .6rem;background:rgba(0,0,0,.4)}
+.shot-bar i{width:.5rem;height:.5rem;border-radius:50%;background:var(--c);opacity:.85}
+.shot svg{position:absolute;left:50%;top:54%;width:26%;transform:translate(-50%,-50%);fill:none;stroke:var(--c);stroke-width:1.1;
+  stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 8px var(--c))}
+.shot span{position:absolute;right:.7rem;bottom:.5rem;font-size:.68rem;letter-spacing:.25em;color:var(--c)}
+
+/* ficha técnica lateral */
+.ficha{position:sticky;top:5.5rem;padding:1.3rem;background:linear-gradient(180deg,rgba(6,32,72,.7),rgba(3,12,34,.85));
+  border:1.5px solid var(--blue);box-shadow:0 0 20px rgba(25,168,255,.35),inset 0 0 20px rgba(25,168,255,.15);
+  clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px))}
+.ficha h3{margin:0 0 .8rem;color:#8fe9ff;letter-spacing:.14em;text-transform:uppercase;font-size:1.1rem;text-shadow:0 0 10px rgba(39,240,255,.7)}
+.ficha dl{margin:0}
+.ficha dl > div{display:flex;justify-content:space-between;gap:1rem;padding:.5rem 0;border-bottom:1px solid rgba(39,240,255,.18)}
+.ficha dt{color:var(--orange);text-transform:uppercase;letter-spacing:.12em;font-size:.8rem;padding-top:.15rem}
+.ficha dd{margin:0;text-align:right;color:#e3f3ff}
+.ficha .tags-l{margin-top:1rem}
+.ficha .acts{display:grid;gap:.6rem;margin-top:1.1rem}
+.ficha .note{color:var(--muted);font-size:.9rem;margin:1rem 0 0}
+
+/* botones neón: cambian de estilo en :hover (relleno sólido + elevación + cambio de color) */
+.btn-neon{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font:inherit;font-weight:700;font-size:.85rem;
+  letter-spacing:.14em;text-transform:uppercase;text-decoration:none;cursor:pointer;padding:.65rem 1.2rem;
+  color:var(--cyan);background:rgba(39,240,255,.07);border:1.5px solid var(--cyan);
+  box-shadow:0 0 12px rgba(39,240,255,.35),inset 0 0 12px rgba(39,240,255,.12);
+  transition:transform .2s,background .2s,color .2s,box-shadow .2s,border-color .2s}
+.btn-neon:hover,.btn-neon:focus-visible{color:#021019;background:var(--cyan);transform:translateY(-3px);
+  box-shadow:0 8px 26px rgba(39,240,255,.55),0 0 26px rgba(39,240,255,.9);outline:none}
+.btn-neon:active{transform:translateY(0)}
+/* El :hover eleva el botón; esta franja invisible bajo él mantiene el cursor "dentro" y evita el parpadeo en el borde inferior */
+.btn-neon{position:relative}
+.btn-neon::after{content:"";position:absolute;left:0;right:0;top:100%;height:5px}
+.btn-neon.orange{color:var(--orange);border-color:var(--orange);background:rgba(255,138,31,.07);
+  box-shadow:0 0 12px rgba(255,138,31,.35),inset 0 0 12px rgba(255,138,31,.12)}
+.btn-neon.orange:hover,.btn-neon.orange:focus-visible{color:#1a0b00;background:var(--orange);
+  box-shadow:0 8px 26px rgba(255,138,31,.55),0 0 26px rgba(255,138,31,.9)}
+.btn-neon.ghost{border-color:rgba(39,240,255,.4);background:transparent;box-shadow:none;color:#9fdcff}
+.btn-neon.ghost:hover,.btn-neon.ghost:focus-visible{color:#fff;background:rgba(39,240,255,.18);border-color:var(--cyan);
+  box-shadow:0 0 20px rgba(39,240,255,.7)}
+.more{margin:1.6rem 0 0}
+.stats{display:flex;flex-wrap:wrap;gap:1rem;margin:1.2rem 0 .4rem}
+.stat{padding:.8rem 1.2rem;border:1px solid rgba(39,240,255,.35);background:var(--panel);min-width:8.5rem}
+.stat b{display:block;font-size:1.9rem;color:var(--cyan);text-shadow:0 0 12px var(--cyan);line-height:1.1}
+.stat span{color:var(--muted);font-size:.85rem;letter-spacing:.12em;text-transform:uppercase}
+
+/* ---------- 12. Contacto ---------- */
+#contacto{padding:4rem 0 1rem}
+#contacto.flash .wrap{animation:flash 1.6s ease-out}
+@keyframes flash{0%,100%{box-shadow:0 0 0 0 rgba(39,240,255,0)}20%{box-shadow:0 0 0 6px rgba(39,240,255,.35),0 0 60px rgba(255,138,31,.45)}}
+#contacto h2:focus{outline:none}
+.contact-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:2rem;align-items:start}
+form{display:grid;gap:1.1rem;padding:1.6rem;background:var(--panel);border:1px solid rgba(39,240,255,.35);box-shadow:0 0 24px rgba(25,168,255,.18)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+.field{position:relative;display:grid;gap:.35rem}
+.field label{color:#bfe6ff;letter-spacing:.1em;text-transform:uppercase;font-size:.85rem}
+.field label small{text-transform:none;color:var(--muted);letter-spacing:0}
+abbr{text-decoration:none;color:var(--orange)}
+input,select,textarea{font:inherit;color:var(--ink);background:rgba(2,10,24,.85);border:1.5px solid rgba(39,240,255,.4);
+  padding:.7rem .85rem;width:100%;transition:border-color .2s,box-shadow .2s;border-radius:0}
+select option{background:#04101f}
+textarea{resize:vertical;min-height:9rem}
+input::placeholder,textarea::placeholder{color:#5e84a3}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 14px rgba(39,240,255,.55)}
+.field.ok input,.field.ok select,.field.ok textarea{border-color:var(--ok);box-shadow:0 0 12px rgba(61,255,154,.35)}
+.field.bad input,.field.bad select,.field.bad textarea{border-color:var(--bad);box-shadow:0 0 12px rgba(255,77,109,.4)}
+.msg{margin:0;min-height:1.2em;font-size:.85rem;color:var(--muted)}
+.field.bad .msg{color:var(--bad)}
+.field.ok .msg{color:var(--ok)}
+.count{margin:0;position:absolute;right:.2rem;top:.1rem;font-size:.8rem;color:var(--muted)}
+.field.check .chk{display:flex;gap:.7rem;align-items:flex-start;text-transform:none;letter-spacing:0;font-size:1rem;color:#cfe6f7;cursor:pointer}
+.field.check input{width:1.15rem;height:1.15rem;margin-top:.2rem;accent-color:var(--cyan);flex:none}
+.form-foot{display:flex;align-items:center;flex-wrap:wrap;gap:1rem}
+.progress{flex:1;min-width:6rem;height:6px;background:rgba(39,240,255,.15);overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--ok));box-shadow:0 0 10px var(--cyan);transition:width .3s}
+.progress-txt{font-size:.85rem;color:var(--muted);letter-spacing:.08em}
+.form-status{margin:0;min-height:1.4em;font-weight:600}
+.form-status.ok{color:var(--ok);text-shadow:0 0 10px rgba(61,255,154,.6)}
+
+/* ---------- 13. Carga y error ---------- */
+.loader{inset:0;display:grid;place-content:center;justify-items:center;gap:1.2em;background:#02050b;z-index:90;
+  letter-spacing:.35em;font-size:1.2em;color:rgba(120,210,255,.8);text-transform:uppercase;transition:opacity .5s,visibility 0s .5s}
+.loader.off{opacity:0;visibility:hidden;pointer-events:none}
+.loader i{display:block;width:16em;height:2px;background:rgba(39,240,255,.18);overflow:hidden}
+.loader i::after{content:"";display:block;width:40%;height:100%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);animation:load 1.1s ease-in-out infinite}
+@keyframes load{from{transform:translateX(-100%)}to{transform:translateX(260%)}}
+.err{inset:0;display:none;place-items:center;text-align:center;background:#02050b;z-index:99;padding:2em;line-height:1.6;font-size:1.4em}
+.err.on{display:grid}
+.err code{color:var(--orange)}
+
+/* ---------- 14. Páginas internas (projectes.html, projecte1.html, projecte2.html) ---------- */
+.page{padding:3rem 0 2rem}
+.page h1{margin:0 0 .6rem;font-size:clamp(2rem,5vw,3.2rem);color:#aef6ff;text-shadow:0 0 16px rgba(39,240,255,.6);letter-spacing:.06em;text-transform:uppercase}
+.page .breadcrumb{color:var(--muted);margin:0 0 1.5rem;font-size:.95rem}
+.page .breadcrumb a{color:#9fdcff}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem;margin:1.5rem 0}
+.gallery .shot{border:1px solid rgba(39,240,255,.35)}
+
+/* ---------- 15. Responsive ---------- */
+@media (max-width:1560px){ .chip .nm{display:none} .chip.on .nm{display:inline} }   /* dock compacto: solo números (y el nombre del activo) */
+@media (max-width:900px){
+  .detalle-grid,.contact-grid{grid-template-columns:1fr}
+  .ficha{position:static}
+}
+@media (max-width:700px){
+  .panel{display:none}                                        /* el contenido del panel ya está en el detalle de abajo */
+  .row2{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}
+  .hint{font-size:.8em;letter-spacing:.15em}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;transition-delay:0s!important}
+}
+.page p{max-width:70ch}
+.page .more .btn-neon{margin-right:.6rem;margin-bottom:.6rem}
