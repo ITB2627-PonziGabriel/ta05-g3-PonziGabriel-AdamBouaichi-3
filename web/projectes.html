@@ -1,44 +1,128 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Proyectos · Pizza Holográfica</title>
-<link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects · Portfolio</title>
+  <meta name="description" content="Full list of academic and lab projects, with search and filters by category.">
+  <meta name="author" content="Gabriel Ponzi, Adam Bouaichi">
+  <meta name="theme-color" content="#02050b">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Projects · Portfolio">
+  <meta property="og:description" content="Full list of academic and lab projects, with search and filters by category.">
+  <meta property="og:image" content="img/projects/p1-slice.webp">
+  <meta property="og:locale" content="en">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Scripts clásicos con defer: funcionan también al abrir el archivo con file:// -->
+  <script src="js/data.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/projects.js" defer></script>
 </head>
 <body>
-<a class="skip" href="#contenido">Saltar al contenido</a>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 
+<!-- ================= CABECERA (igual en todas las páginas) ================= -->
 <header class="site-header">
-  <a class="logo" href="index.html" aria-label="Pizza Holográfica · inicio">
+  <a class="logo" href="index.html" aria-label="Pizza·Holo, home" data-i18n-attr="aria-label:logo.label">
     <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
       <path d="M5 15C17 4 31 4 43 15L24 44Z"/><path d="M5 15C17 8 31 8 43 15" stroke-opacity=".6"/>
       <circle cx="19" cy="20" r="3"/><circle cx="29" cy="21" r="2.4"/><circle cx="24" cy="30" r="2.6"/>
     </svg>
     <span>PIZZA<b>·</b>HOLO</span>
   </a>
-  <nav aria-label="Principal"><ul><li><a href="index.html">Inicio</a></li><li><a href="projectes.html" aria-current="page">Proyectos</a></li><li><a href="projecte1.html">Proyecto 1</a></li><li><a href="projecte2.html">Proyecto 2</a></li><li><a href="index.html#contacto">Contacto</a></li></ul></nav>
+  <nav aria-label="Main" data-i18n-attr="aria-label:nav.main">
+    <ul>
+      <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+      <li><a href="projectes.html" aria-current="page" data-i18n="nav.projects">Projects</a></li>
+      <li><a href="projecte1.html" data-i18n="nav.p1">Project 1</a></li>
+      <li><a href="projecte2.html" data-i18n="nav.p2">Project 2</a></li>
+      <li><a href="index.html#contact" data-i18n="nav.contact">Contact</a></li>
+    </ul>
+  </nav>
+  <fieldset class="lang">
+    <legend class="sr-only" data-i18n="lang.label">Language</legend>
+    <button type="button" lang="en" aria-label="EN, English" aria-pressed="true">EN</button>
+    <button type="button" lang="es" aria-label="ES, español" aria-pressed="false">ES</button>
+    <button type="button" lang="ca" aria-label="CA, català" aria-pressed="false">CA</button>
+  </fieldset>
 </header>
 
-<main id="contenido" class="page">
-  <div class="wrap">
-    <p class="breadcrumb"><a href="index.html">Inicio</a> / Proyectos</p>
-    <h1>Proyectos</h1>
-    <p class="lead">Listado de proyectos del portfolio. Esta página es una plantilla: sustituye las tarjetas por tus proyectos reales.</p>
-    <div class="cards">
-      <article class="card"><figure class="shot" style="--h:190" role="img" aria-label="Captura de ejemplo: Pizza Holográfica · Portfolio 3D"><div class="shot-bar"><i></i><i></i><i></i></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg><span>CAPTURA 1280×720</span></figure><div class="card-body"><h3>Pizza Holográfica · Portfolio 3D</h3><p>Este mismo portfolio interactivo con porciones 3D por capas.</p><ul class="tags-l"><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>SVG</li><li>Canvas</li></ul><a class="btn-neon" href="projecte1.html">Ver proyecto ▸</a></div></article>
-      <article class="card"><figure class="shot" style="--h:28" role="img" aria-label="Captura de ejemplo: Panel IoT en tiempo real"><div class="shot-bar"><i></i><i></i><i></i></div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg><span>CAPTURA 1280×720</span></figure><div class="card-body"><h3>Panel IoT en tiempo real</h3><p>Sensores ESP32 conectados por MQTT con panel web en vivo.</p><ul class="tags-l"><li>ESP32</li><li>MQTT</li><li>WebSocket</li><li>Grafana</li></ul><a class="btn-neon" href="projecte2.html">Ver proyecto ▸</a></div></article>
+<main id="main" class="list">
+  <!-- FUNCIONALIDAD 3 (js/projects.js): buscador + contador + filtro por las 7 porciones -->
+  <header class="list-head">
+    <h1 data-i18n="list.h1">All projects</h1>
+    <p class="lead" data-i18n="list.lead">Academic and lab projects. Filter by slice or search by name or technology.</p>
+    <search>
+      <form id="searchForm" action="projectes.html">
+        <label class="sr-only" for="q" data-i18n="list.search">Search projects</label>
+        <input id="q" name="q" type="search" maxlength="40" autocomplete="off" placeholder="Search: Linux, MQTT, Bash…" data-i18n-attr="placeholder:list.placeholder">
+      </form>
+    </search>
+    <p class="counter" id="count" role="status"></p>
+  </header>
+  <ul class="chips" id="filters" aria-label="Filter by category" data-i18n-attr="aria-label:list.filters"></ul>
+
+  <section class="results" aria-labelledby="results-title">
+    <h2 class="sr-only" id="results-title" data-i18n="list.results">Results</h2>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden>
+      <p data-i18n="list.empty">No project matches this search.</p>
+      <button class="btn-neon" id="clear" type="button" data-i18n="list.clear">Clear filters</button>
     </div>
-    <p class="more"><a class="btn-neon ghost" href="index.html">← Volver a la pizza</a></p>
-  </div>
+    <nav class="pager" id="pager" aria-label="Result pages" data-i18n-attr="aria-label:list.pages">
+      <button class="nav-btn" id="pagePrev" type="button" aria-label="Previous page" data-i18n-attr="aria-label:list.prev">‹</button>
+      <p id="pageText">Page 1</p>
+      <button class="nav-btn" id="pageNext" type="button" aria-label="Next page" data-i18n-attr="aria-label:list.next">›</button>
+    </nav>
+  </section>
 </main>
 
+<!-- ================= PIE (igual en todas las páginas; los datos salen de js/data.js) ================= -->
 <footer class="site-footer">
-  <div class="wrap foot-grid">
-    <div><p class="foot-brand">PIZZA<b>·</b>HOLO</p><p>Portfolio interactivo · Práctica TA05</p></div>
-    <nav aria-label="Pie de página"><ul><li><a href="index.html">Inicio</a></li><li><a href="projectes.html" aria-current="page">Proyectos</a></li><li><a href="projecte1.html">Proyecto 1</a></li><li><a href="projecte2.html">Proyecto 2</a></li><li><a href="index.html#contacto">Contacto</a></li></ul></nav>
-    <p class="legal">© 2026 Pizza Holográfica. HTML5 · CSS3 · JavaScript sin librerías.</p>
-  </div>
+  <p>© 2026 <span data-profile="name">Gabriel Ponzi &amp; Adam Bouaichi</span><span class="course"> · <span data-i18n="footer.course">TA05 · ITB</span></span></p>
+  <nav aria-label="Links" data-i18n-attr="aria-label:footer.links">
+    <ul id="social">
+      <li><a href="https://github.com/ITB2627-PonziGabriel/ta05-g3-PonziGabriel-AdamBouaichi-3">Repository</a></li>
+      <li><a href="https://www.itb.cat/">ITB</a></li>
+    </ul>
+  </nav>
 </footer>
+<noscript><p class="noscript">This portfolio needs JavaScript turned on.</p></noscript>
+
+<!-- Molde de cada tarjeta: js/projects.js lo clona una vez por proyecto de js/data.js -->
+<template id="card-tpl">
+  <article class="card">
+    <header>
+      <span class="ico"></span>
+      <p class="card-cat">Category</p>
+      <h3>Project</h3>
+    </header>
+    <p class="card-sum">Summary</p>
+    <p class="card-goal">Goal</p>
+    <ul class="tags-l"></ul>
+    <footer><a class="btn-neon" href="projecte1.html">View project</a><button class="btn-neon ghost" type="button">Quick view</button></footer>
+  </article>
+</template>
+
+<!-- ================= VISTA RÁPIDA de los proyectos sin página propia ================= -->
+<dialog class="modal quick" id="quick" aria-labelledby="quick-title">
+  <article>
+    <header>
+      <p class="eyebrow" id="quick-cat">Category</p>
+      <h2 id="quick-title">Project</h2>
+      <button class="nav-btn" id="quick-close" type="button" aria-label="Close" data-i18n-attr="aria-label:quick.close">✕</button>
+    </header>
+    <p id="quick-text"></p>
+    <dl class="sheet wide" id="quick-sheet"></dl>
+    <div id="quick-tags"></div>
+    <footer>
+      <button class="nav-btn" id="quick-prev" type="button" aria-label="Previous project" data-i18n-attr="aria-label:quick.prev">‹</button>
+      <button class="nav-btn" id="quick-next" type="button" aria-label="Next project" data-i18n-attr="aria-label:quick.next">›</button>
+      <a class="btn-neon" id="quick-link" href="projecte1.html" data-i18n="card.view" hidden>View project</a>
+    </footer>
+  </article>
+</dialog>
 </body>
 </html>
