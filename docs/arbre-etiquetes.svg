@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1504 1754" font-family="Consolas,Menlo,monospace" font-size="13">
+<title>Árbol de etiquetas HTML del main de index.html</title>
+<rect width="1504" height="1754" fill="#fff"/>
+<text x="20" y="32" font-size="20" font-family="Segoe UI,Arial,sans-serif" font-weight="700" fill="#222">Árbol de etiquetas · &lt;main&gt; de index.html</text>
+<g fill="none" stroke="#b5bac1" stroke-width="1.5"><path d="M630 83.5H643V70H656"/><path d="M630 83.5H643V97H656"/><path d="M842 151H855V124H868"/><path d="M842 151H855V151H868"/><path d="M842 151H855V178H868"/><path d="M1266 259H1279V259H1292"/><path d="M1054 259H1067V259H1080"/><path d="M842 245.5H855V232H868"/><path d="M842 245.5H855V259H868"/><path d="M842 326.5H855V286H868"/><path d="M842 326.5H855V313H868"/><path d="M842 326.5H855V340H868"/><path d="M842 326.5H855V367H868"/><path d="M842 421H855V394H868"/><path d="M842 421H855V421H868"/><path d="M842 421H855V448H868"/><path d="M842 542.5H855V529H868"/><path d="M842 542.5H855V556H868"/><path d="M630 367H643V151H656"/><path d="M630 367H643V205H656"/><path d="M630 367H643V245.5H656"/><path d="M630 367H643V326.5H656"/><path d="M630 367H643V421H656"/><path d="M630 367H643V475H656"/><path d="M630 367H643V502H656"/><path d="M630 367H643V542.5H656"/><path d="M630 367H643V583H656"/><path d="M842 637H855V637H868"/><path d="M630 623.5H643V610H656"/><path d="M630 623.5H643V637H656"/><path d="M418 353.5H431V83.5H444"/><path d="M418 353.5H431V367H444"/><path d="M418 353.5H431V623.5H444"/><path d="M842 718H855V691H868"/><path d="M842 718H855V718H868"/><path d="M842 718H855V745H868"/><path d="M842 839.5H855V799H868"/><path d="M842 839.5H855V826H868"/><path d="M842 839.5H855V853H868"/><path d="M842 839.5H855V880H868"/><path d="M842 947.5H855V907H868"/><path d="M842 947.5H855V934H868"/><path d="M842 947.5H855V961H868"/><path d="M842 947.5H855V988H868"/><path d="M842 1028.5H855V1015H868"/><path d="M842 1028.5H855V1042H868"/><path d="M630 873.25H643V718H656"/><path d="M630 873.25H643V772H656"/><path d="M630 873.25H643V839.5H656"/><path d="M630 873.25H643V947.5H656"/><path d="M630 873.25H643V1028.5H656"/><path d="M1054 1109.5H1067V1096H1080"/><path d="M1054 1109.5H1067V1123H1080"/><path d="M842 1109.5H855V1069H868"/><path d="M842 1109.5H855V1109.5H868"/><path d="M842 1109.5H855V1150H868"/><path d="M1054 1204H1067V1177H1080"/><path d="M1054 1204H1067V1204H1080"/><path d="M1054 1204H1067V1231H1080"/><path d="M1054 1271.5H1067V1258H1080"/><path d="M1054 1271.5H1067V1285H1080"/><path d="M1054 1312H1067V1312H1080"/><path d="M1054 1366H1067V1339H1080"/><path d="M1054 1366H1067V1366H1080"/><path d="M1054 1366H1067V1393H1080"/><path d="M842 1285H855V1204H868"/><path d="M842 1285H855V1271.5H868"/><path d="M842 1285H855V1312H868"/><path d="M842 1285H855V1366H868"/><path d="M842 1433.5H855V1420H868"/><path d="M842 1433.5H855V1447H868"/><path d="M630 1271.5H643V1109.5H656"/><path d="M630 1271.5H643V1285H656"/><path d="M630 1271.5H643V1433.5H656"/><path d="M418 967.75H431V664H444"/><path d="M418 967.75H431V873.25H444"/><path d="M418 967.75H431V1271.5H444"/><path d="M630 1622.5H643V1528H656"/><path d="M630 1622.5H643V1555H656"/><path d="M630 1622.5H643V1582H656"/><path d="M630 1622.5H643V1609H656"/><path d="M630 1622.5H643V1636H656"/><path d="M630 1622.5H643V1663H656"/><path d="M630 1622.5H643V1690H656"/><path d="M630 1622.5H643V1717H656"/><path d="M418 1548.25H431V1474H444"/><path d="M418 1548.25H431V1501H444"/><path d="M418 1548.25H431V1622.5H444"/><path d="M206 950.875H219V353.5H232"/><path d="M206 950.875H219V967.75H232"/><path d="M206 950.875H219V1548.25H232"/></g>
+<g transform="translate(656 60)"><rect width="186" height="21" rx="3" fill="#2f7434"/><text x="8" y="15" fill="#fff">h1</text></g>
+<g transform="translate(656 87)"><rect width="186" height="21" rx="3" fill="#2f7434"/><text x="8" y="15" fill="#fff">p</text></g>
+<g transform="translate(444 73.5)"><rect width="186" height="21" rx="3" fill="#2560bd"/><text x="8" y="15" fill="#fff">header.stage-head</text></g>
+<g transform="translate(868 114)"><rect width="186" height="21" rx="3" fill="#5b5f66"/><text x="8" y="15" fill="#fff">source</text></g>
+<g transform="translate(868 141)"><rect width="186" height="21" rx="3" fill="#5b5f66"/><text x="8" y="15" fill="#fff">source</text></g>
+<g transform="translate(868 168)"><rect width="186" height="21" rx="3" fill="#5b5f66"/><text x="8" y="15" fill="#fff">img#bg</text></g>
+<g transform="translate(656 141)"><rect width="186" height="21" rx="3" fill="#2f7434"/><text x="8" y="15" fill="#fff">picture</text></g>
+<g transform="translate(656 195)"><rect width="186" height="21" rx="3" fill="#2f7434"/><text x="8" y="15" fill="#fff">svg#holes</text></g>
+<g transform="translate(868 222)"><rect width="186" height="21" rx="3" fill="#5b5f66"/><text x="8" y="15" fill="#fff">div.shadow3d</text></g>
+<g transform="translate(1292 249)"><rect width="186" height="21" rx="3" fill="#7a48b5"/><text x="8" y="15" fill="#fff">div#stack</text></g>
+<g transform="translate(1080 249)"><rect width="186" height="21" rx="3" fill="#7a48b5"/><text x="8" y="15" fill="#fff">div.bob</text></g>
+<g transform="translate(868 249)"><rect width="186" height="21" rx="3" fill="#5b5f66"/><text x="8" y="15" fill="#fff">div#fly</text></g>
+<g transform="translate(656 235.5)"><rect width="186" height="21" rx="3" fill="#2f7434"/><text x="8" y="15" fill="#fff">div.scene3d</text></g>
+<g transform="translate(868 276)"><rect width="186" height="21" rx="3" fill="#5b5f66"/><text x="8" y="15" fill="#fff">div.glow</text></g>
+<g transform="translate(868 303)"><rect width="186" height="21" rx="3" fill="#5b5f66"/><text x="8" y="15" fill="#fff">div.beam</text></g>
+<g transform="translate(868 330)"><rect width="186" height="21" rx="3" fill="#5b5f66"/><text x="8" y="15" fill="#fff">div.ring</text></g>
+<g transform="translate(868 357)"><rect width="186" height="21" rx="3" fill="#5b5f66"/><text x="8" y="15" fill="#fff">div.ring</text></g>
+<g transform="translate(656 316.5)"><rect width="186" height="21" rx="3" fill="#2f7434"/><text x="8" y="15" fill="#fff">div.aura</text></g>
+<g transform="translate(868 384)"><rect width="186" height="21" rx="3" fill="#5b5f66"/><text x="8" y="15" fill="#fff">i</text></g>
+<g transform="translate(868 411)"><rect width="186" height="21" rx="3" fill="#5b5f66"/><text x="8" y="15" fill="#fff">i</text></g>
+<g transform="translate(868 438)"><rect width="186" height="21" rx="3" fill="#5b5f66"/><text x="8" y="15" fill="#fff">i</text></g>
+<g transform="translate(656 411)"><rect width="186" height="21" rx="3" fill="#2f7434"/><text x="8" y="15" fill="#fff">div.glass-ring</text></g>
+<g transform="translate(656 465)"><rect width="186" height="21" rx="3" fill="#2f7434"/><text x="8" y="15" fill="#fff">svg#hits [group]</text></g>
+<g transform="translate(656 492)"><rect width="186" height="21" rx="3" fill="#2f7434"/><text x="8" y="15" fill="#fff">span#tip</text></g>
+<g transform="translate(868 519)"><rect width="186" height="21" rx="3" fill="#5b5f66"/><text x="8" y="15" fill="#fff">span</text></g>
+<g transform="translate(868 546)"><rect width="186" height="21" rx="3" fill="#5b5f66"/><text x="8" y="15" fill="#fff">i</text></g>
+<g transform="translate(656 532.5)"><rect width="186" height="21" rx="3" fill="#2f7434"/><text x="8" y="15" fill="#fff">p#loader</text></g>
+<g transform="translate(656 573)"><rect width="186" height="21" rx="3" fill="#2f7434"/><text x="8" y="15" fill="#fff">p#err [alert]</text></g>
+<g transform="translate(444 357)"><rect width="186" height="21" rx="3" fill="#2560bd"/><text x="8" y="15" fill="#fff">div#stage</text></g>
+<g transform="translate(656 600)"><rect width="186" height="21" rx="3" fill="#2f7434"/><text x="8" y="15" fill="#fff">button#btnRestore</text></g>
+<g transform="translate(868 627)"><rect width="186" height="21" rx="3" fill="#5b5f66"/><text x="8" y="15" fill="#fff">svg</text></g>
+<g transform="translate(656 627)"><rect width="186" height="21" rx="3" fill="#2f7434"/><text x="8" y="15" fill="#fff">button#btnKeys</text></g>
+<g transform="translate(444 613.5)"><rect width="186" height="21" rx="3" fill="#2560bd"/><text x="8" y="15" fill="#fff">nav#dock</text></g>
+<g transform="translate(232 343.5)"><rect width="186" height="21" rx="3" fill="#8a5a00"/><text x="8" y="15" fill="#fff">section.stage-area</text></g>
+<g transform="translate(444 654)"><rect width="186" height="21" rx="3" fill="#2560bd"/><text x="8" y="15" fill="#fff">p#info-status [status]</text></g>
+<g transform="translate(868 681)"><rect width="186" height="21" rx="3" fill="#5b5f66"/><text x="8" y="15" fill="#fff">p.eyebrow</text></g>
+<g transform="translate(868 708)"><rect width="186" height="21" rx="3" fill="#5b5f66"/><text x="8" y="15" fill="#fff">h2</text></g>
+<g transform="translate(868 735)"><rect width="186" height="21" rx="3" fill="#5b5f66"/><text x="8" y="15" fill="#fff">p.lead</text></g>
+<g transform="translate(656 708)"><rect width="186" height="21" rx="3" fill="#2f7434"/><text x="8" y="15" fill="#fff">header</text></g>
+<g transform="translate(656 762)"><rect width="186" height="21" rx="3" fill="#2f7434"/><text x="8" y="15" fill="#fff">h2.sub</text></g>
+<g transform="translate(868 789)"><rect width="186" height="21" rx="3" fill="#5b5f66"/><text x="8" y="15" fill="#fff">img</text></g>
+<g transform="translate(868 816)"><rect width="186" height="21" rx="3" fill="#5b5f66"/><text x="8" y="15" fill="#fff">h3</text></g>
+<g transform="translate(868 843)"><rect width="186" height="21" rx="3" fill="#5b5f66"/><text x="8" y="15" fill="#fff">p</text></g>
+<g transform="translate(868 870)"><rect width="186" height="21" rx="3" fill="#5b5f66"/><text x="8" y="15" fill="#fff">a.btn-neon</text></g>
+<g transform="translate(656 829.5)"><rect width="186" height="21" rx="3" fill="#2f7434"/><text x="8" y="15" fill="#fff">article.featured</text></g>
+<g transform="translate(868 897)"><rect width="186" height="21" rx="3" fill="#5b5f66"/><text x="8" y="15" fill="#fff">img</text></g>
+<g transform="translate(868 924)"><rect width="186" height="21" rx="3" fill="#5b5f66"/><text x="8" y="15" fill="#fff">h3</text></g>
+<g transform="translate(868 951)"><rect width="186" height="21" rx="3" fill="#5b5f66"/><text x="8" y="15" fill="#fff">p</text></g>
+<g transform="translate(868 978)"><rect width="186" height="21" rx="3" fill="#5b5f66"/><text x="8" y="15" fill="#fff">a.btn-neon</text></g>
+<g transform="translate(656 937.5)"><rect width="186" height="21" rx="3" fill="#2f7434"/><text x="8" y="15" fill="#fff">article.featured</text></g>
+<g transform="translate(868 1005)"><rect width="186" height="21" rx="3" fill="#5b5f66"/><text x="8" y="15" fill="#fff">a.btn-neon</text></g>
+<g transform="translate(868 1032)"><rect width="186" height="21" rx="3" fill="#5b5f66"/><text x="8" y="15" fill="#fff">button#start</text></g>
+<g transform="translate(656 1018.5)"><rect width="186" height="21" rx="3" fill="#2f7434"/><text x="8" y="15" fill="#fff">footer.acts</text></g>
+<g transform="translate(444 863.25)"><rect width="186" height="21" rx="3" fill="#2560bd"/><text x="8" y="15" fill="#fff">article#general</text></g>
+<g transform="translate(868 1059)"><rect width="186" height="21" rx="3" fill="#5b5f66"/><text x="8" y="15" fill="#fff">button#catPrev</text></g>
+<g transform="translate(1080 1086)"><rect width="186" height="21" rx="3" fill="#7a48b5"/><text x="8" y="15" fill="#fff">p#cat-n</text></g>
+<g transform="translate(1080 1113)"><rect width="186" height="21" rx="3" fill="#7a48b5"/><text x="8" y="15" fill="#fff">h2#cat-title</text></g>
+<g transform="translate(868 1099.5)"><rect width="186" height="21" rx="3" fill="#5b5f66"/><text x="8" y="15" fill="#fff">hgroup</text></g>
+<g transform="translate(868 1140)"><rect width="186" height="21" rx="3" fill="#5b5f66"/><text x="8" y="15" fill="#fff">button#catNext</text></g>
+<g transform="translate(656 1099.5)"><rect width="186" height="21" rx="3" fill="#2f7434"/><text x="8" y="15" fill="#fff">header.cat-head</text></g>
+<g transform="translate(1080 1167)"><rect width="186" height="21" rx="3" fill="#7a48b5"/><text x="8" y="15" fill="#fff">button#t-over [tab]</text></g>
+<g transform="translate(1080 1194)"><rect width="186" height="21" rx="3" fill="#7a48b5"/><text x="8" y="15" fill="#fff">button#t-proj [tab]</text></g>
+<g transform="translate(1080 1221)"><rect width="186" height="21" rx="3" fill="#7a48b5"/><text x="8" y="15" fill="#fff">button#t-stack [tab]</text></g>
+<g transform="translate(868 1194)"><rect width="186" height="21" rx="3" fill="#5b5f66"/><text x="8" y="15" fill="#fff">div.tablist [tablist]</text></g>
+<g transform="translate(1080 1248)"><rect width="186" height="21" rx="3" fill="#7a48b5"/><text x="8" y="15" fill="#fff">p#cat-intro</text></g>
+<g transform="translate(1080 1275)"><rect width="186" height="21" rx="3" fill="#7a48b5"/><text x="8" y="15" fill="#fff">ul#cat-points</text></g>
+<g transform="translate(868 1261.5)"><rect width="186" height="21" rx="3" fill="#5b5f66"/><text x="8" y="15" fill="#fff">div#p-over [tabpanel]</text></g>
+<g transform="translate(1080 1302)"><rect width="186" height="21" rx="3" fill="#7a48b5"/><text x="8" y="15" fill="#fff">div#cat-projects</text></g>
+<g transform="translate(868 1302)"><rect width="186" height="21" rx="3" fill="#5b5f66"/><text x="8" y="15" fill="#fff">div#p-proj [tabpanel]</text></g>
+<g transform="translate(1080 1329)"><rect width="186" height="21" rx="3" fill="#7a48b5"/><text x="8" y="15" fill="#fff">p</text></g>
+<g transform="translate(1080 1356)"><rect width="186" height="21" rx="3" fill="#7a48b5"/><text x="8" y="15" fill="#fff">div#cat-stack</text></g>
+<g transform="translate(1080 1383)"><rect width="186" height="21" rx="3" fill="#7a48b5"/><text x="8" y="15" fill="#fff">dl#cat-facts</text></g>
+<g transform="translate(868 1356)"><rect width="186" height="21" rx="3" fill="#5b5f66"/><text x="8" y="15" fill="#fff">div#p-stack [tabpanel]</text></g>
+<g transform="translate(656 1275)"><rect width="186" height="21" rx="3" fill="#2f7434"/><text x="8" y="15" fill="#fff">div#cat-tabs</text></g>
+<g transform="translate(868 1410)"><rect width="186" height="21" rx="3" fill="#5b5f66"/><text x="8" y="15" fill="#fff">a#cat-link</text></g>
+<g transform="translate(868 1437)"><rect width="186" height="21" rx="3" fill="#5b5f66"/><text x="8" y="15" fill="#fff">button#catBack</text></g>
+<g transform="translate(656 1423.5)"><rect width="186" height="21" rx="3" fill="#2f7434"/><text x="8" y="15" fill="#fff">footer.acts</text></g>
+<g transform="translate(444 1261.5)"><rect width="186" height="21" rx="3" fill="#2560bd"/><text x="8" y="15" fill="#fff">article#cat</text></g>
+<g transform="translate(232 957.75)"><rect width="186" height="21" rx="3" fill="#8a5a00"/><text x="8" y="15" fill="#fff">section.panel</text></g>
+<g transform="translate(444 1464)"><rect width="186" height="21" rx="3" fill="#2560bd"/><text x="8" y="15" fill="#fff">h2#profile-title</text></g>
+<g transform="translate(444 1491)"><rect width="186" height="21" rx="3" fill="#2560bd"/><text x="8" y="15" fill="#fff">p</text></g>
+<g transform="translate(656 1518)"><rect width="186" height="21" rx="3" fill="#2f7434"/><text x="8" y="15" fill="#fff">dt</text></g>
+<g transform="translate(656 1545)"><rect width="186" height="21" rx="3" fill="#2f7434"/><text x="8" y="15" fill="#fff">dd</text></g>
+<g transform="translate(656 1572)"><rect width="186" height="21" rx="3" fill="#2f7434"/><text x="8" y="15" fill="#fff">dt</text></g>
+<g transform="translate(656 1599)"><rect width="186" height="21" rx="3" fill="#2f7434"/><text x="8" y="15" fill="#fff">dd</text></g>
+<g transform="translate(656 1626)"><rect width="186" height="21" rx="3" fill="#2f7434"/><text x="8" y="15" fill="#fff">dt</text></g>
+<g transform="translate(656 1653)"><rect width="186" height="21" rx="3" fill="#2f7434"/><text x="8" y="15" fill="#fff">dd</text></g>
+<g transform="translate(656 1680)"><rect width="186" height="21" rx="3" fill="#2f7434"/><text x="8" y="15" fill="#fff">dt</text></g>
+<g transform="translate(656 1707)"><rect width="186" height="21" rx="3" fill="#2f7434"/><text x="8" y="15" fill="#fff">dd</text></g>
+<g transform="translate(444 1612.5)"><rect width="186" height="21" rx="3" fill="#2560bd"/><text x="8" y="15" fill="#fff">dl#facts</text></g>
+<g transform="translate(232 1538.25)"><rect width="186" height="21" rx="3" fill="#8a5a00"/><text x="8" y="15" fill="#fff">aside.panel</text></g>
+<g transform="translate(20 940.875)"><rect width="186" height="21" rx="3" fill="#b4470f"/><text x="8" y="15" fill="#fff">main#main</text></g>
+</svg>
