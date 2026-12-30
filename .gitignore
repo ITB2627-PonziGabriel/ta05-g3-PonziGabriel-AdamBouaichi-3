@@ -1,0 +1,9 @@
+# Zip de la entrega: se genera a partir del repositorio
+ta05-*.zip
+
+# Sistema y editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+*.log
