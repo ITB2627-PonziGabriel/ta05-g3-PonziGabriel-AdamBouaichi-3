@@ -33,7 +33,7 @@
     a.querySelector('h3').textContent = tx(p.title);
     a.querySelector('.card-sum').textContent = tx(p.summary);
     a.querySelector('.card-goal').replaceChildren(el('strong', null, resultLabel(p) + ': '), tx(p.result));
-    a.querySelector('.tags-l').replaceWith(tagList(p.stack.slice(0, 3)));
+    fillTags(a.querySelector('.tags-l'), p.stack.slice(0, 3));
     const link = a.querySelector('a'), btn = a.querySelector('button');
     if (p.page){                                               // los dos primeros enlazan a su página de detalle
       link.href = p.page; link.textContent = t('card.view') + ' ▸'; link.setAttribute('aria-label', t('card.view') + ': ' + tx(p.title)); btn.remove();
@@ -102,7 +102,7 @@
     $('quick-title').textContent = tx(p.title);
     $('quick-text').textContent = tx(p.description);
     fillSheet($('quick-sheet'), [[resultLabel(p), p.result], [t('label.show'), p.show], [t('label.type'), kindText(p)]]);
-    $('quick-tags').replaceChildren(tagList(p.stack));
+    fillTags($('quick-tags'), p.stack);
     $('quick-link').hidden = !p.page; if (p.page) $('quick-link').href = p.page;
   }
   function openQuick(id){

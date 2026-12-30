@@ -73,7 +73,7 @@
 <g transform="translate(1080 1302)"><rect width="186" height="21" rx="3" fill="#7a48b5"/><text x="8" y="15" fill="#fff">div#cat-projects</text></g>
 <g transform="translate(868 1302)"><rect width="186" height="21" rx="3" fill="#5b5f66"/><text x="8" y="15" fill="#fff">div#p-proj [tabpanel]</text></g>
 <g transform="translate(1080 1329)"><rect width="186" height="21" rx="3" fill="#7a48b5"/><text x="8" y="15" fill="#fff">p</text></g>
-<g transform="translate(1080 1356)"><rect width="186" height="21" rx="3" fill="#7a48b5"/><text x="8" y="15" fill="#fff">div#cat-stack</text></g>
+<g transform="translate(1080 1356)"><rect width="186" height="21" rx="3" fill="#7a48b5"/><text x="8" y="15" fill="#fff">ul#cat-stack</text></g>
 <g transform="translate(1080 1383)"><rect width="186" height="21" rx="3" fill="#7a48b5"/><text x="8" y="15" fill="#fff">dl#cat-facts</text></g>
 <g transform="translate(868 1356)"><rect width="186" height="21" rx="3" fill="#5b5f66"/><text x="8" y="15" fill="#fff">div#p-stack [tabpanel]</text></g>
 <g transform="translate(656 1275)"><rect width="186" height="21" rx="3" fill="#2f7434"/><text x="8" y="15" fill="#fff">div#cat-tabs</text></g>

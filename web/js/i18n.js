@@ -12,7 +12,6 @@ const STRINGS = {
     'skip': 'Skip to content',
     'nav.main': 'Main', 'nav.home': 'Home', 'nav.projects': 'Projects', 'nav.p1': 'Project 1', 'nav.p2': 'Project 2', 'nav.contact': 'Contact',
     'logo.label': 'Pizza·Holo, home', 'lang.label': 'Language', 'footer.links': 'Links', 'footer.course': 'TA05 · ITB',
-    'noscript': 'This portfolio needs JavaScript turned on.',
 
     'home.title': 'Portfolio · Holographic Pizza',
     'home.desc': 'Interactive portfolio with a holographic pizza: every slice is an area of work.',
@@ -65,7 +64,6 @@ const STRINGS = {
     'skip': 'Saltar al contenido',
     'nav.main': 'Principal', 'nav.home': 'Inicio', 'nav.projects': 'Proyectos', 'nav.p1': 'Proyecto 1', 'nav.p2': 'Proyecto 2', 'nav.contact': 'Contacto',
     'logo.label': 'Pizza·Holo, inicio', 'lang.label': 'Idioma', 'footer.links': 'Enlaces', 'footer.course': 'TA05 · ITB',
-    'noscript': 'Este portfolio necesita JavaScript activado.',
 
     'home.title': 'Portfolio · Pizza holográfica',
     'home.desc': 'Portfolio interactivo con una pizza holográfica: cada porción es un área de trabajo.',
@@ -118,7 +116,6 @@ const STRINGS = {
     'skip': 'Salta al contingut',
     'nav.main': 'Principal', 'nav.home': 'Inici', 'nav.projects': 'Projectes', 'nav.p1': 'Projecte 1', 'nav.p2': 'Projecte 2', 'nav.contact': 'Contacte',
     'logo.label': 'Pizza·Holo, inici', 'lang.label': 'Idioma', 'footer.links': 'Enllaços', 'footer.course': 'TA05 · ITB',
-    'noscript': 'Aquest portfoli necessita JavaScript activat.',
 
     'home.title': 'Portfoli · Pizza hologràfica',
     'home.desc': 'Portfoli interactiu amb una pizza hologràfica: cada porció és una àrea de treball.',

@@ -26,7 +26,8 @@
   --pad:clamp(.6rem,2vw,1.6rem); --gap:clamp(.5rem,1.4dvh,1rem);
   --hh:3.1rem;                                                /* alto de la cabecera */
   --fh:1.9rem;                                                /* alto del pie */
-  --main:calc(100dvh - var(--hh) - var(--fh) - 1px);          /* alto libre para el contenido (1px de margen por redondeo) */
+  --nj:0rem;                                                  /* alto del aviso «necesita JavaScript»: 0 si hay JavaScript */
+  --main:calc(100dvh - var(--hh) - var(--fh) - var(--nj) - 1px); /* alto libre para el contenido (1px de margen por redondeo) */
 }
 *{box-sizing:border-box}
 /* El texto crece con la ventana (alto y ancho) y respeta el tamaño que el usuario tenga en su navegador */
@@ -46,7 +47,6 @@ abbr{text-decoration:none;color:var(--orange)}
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 .skip{position:absolute;left:.5rem;top:-4rem;z-index:200;background:var(--cyan);color:#021019;padding:.5rem 1rem;font-weight:700}
 .skip:focus{top:.5rem}
-.noscript{padding:.5rem;text-align:center;color:var(--orange)}
 
 /* ---------- 2. Estructura sin scroll, cabecera y pie ----------
    La página mide como mínimo la ventana: cabecera + contenido + pie. No hay overflow:hidden que
@@ -78,6 +78,12 @@ main::before{content:"";position:absolute;inset:-2rem;z-index:-1;background:url(
   border-top:1px solid rgba(39,240,255,.3);background:#010308;color:var(--muted);font-size:.9rem;white-space:nowrap}
 .site-footer ul{display:flex;gap:.2rem}
 .site-footer a{display:grid;place-items:center;min-height:1.6rem;padding:0 .5rem;color:#9fdcff;text-decoration:none}
+.noscript{color:var(--orange)}
+/* Sin JavaScript el pie lleva un aviso. En pantallas estrechas va en su propia línea y el contenido le deja sitio */
+@media (scripting:none) and (max-width:52em){
+  :root{--nj:1.6rem}
+  .site-footer noscript{order:1;flex-basis:100%;text-align:center}
+}
 .site-footer a:hover{color:#fff;text-decoration:underline;text-decoration-color:var(--orange);text-underline-offset:.25em}
 
 /* ---------- 3. Textos, botones, etiquetas, fichas y tablas ---------- */
@@ -254,12 +260,13 @@ svg.layer{inset:0;width:100%;height:100%}
 .aura .ring.r2{left:14%;width:72%;top:34%;height:32%;border-color:rgba(39,240,255,.8);
   box-shadow:0 0 14px rgba(0,220,255,.8),inset 0 0 14px rgba(0,220,255,.35);animation-delay:-1.4s}
 @keyframes pulse{50%{transform:scale(1.07);opacity:.65}}
-/* carga y error de la imagen */
-.loader{inset:0;display:grid;place-content:center;justify-items:center;gap:1em;background:#02050b;z-index:90;
+/* carga y error de la imagen: tapan la escena, pero no el título ni los paneles (z-index 2 o más) */
+.loader{inset:0;display:grid;place-content:center;justify-items:center;gap:1em;background:#02050b;z-index:1;
   letter-spacing:.3em;color:#a9dcff;text-transform:uppercase;transition:opacity .5s,visibility 0s .5s}
 .loader.off{opacity:0;visibility:hidden;pointer-events:none}
+@media (scripting:none){.loader{display:none}}                 /* sin JavaScript se ve la imagen fija */
 .loader i{display:block;width:12em;height:2px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);animation:pulse 1.1s ease-in-out infinite}
-.err{inset:0;display:grid;place-items:center;text-align:center;background:#02050b;z-index:99;padding:2em;color:var(--orange)}
+.err{inset:0;display:grid;place-items:center;text-align:center;background:#02050b;z-index:1;padding:2em;color:var(--orange)}
 
 /* ---------- 9. Dock flotante (sobre la mesa, debajo de la pizza) ---------- */
 .dock{position:absolute;z-index:20;left:50%;bottom:2.5%;translate:-50% 0;width:max-content;max-width:100%;display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:.3rem;padding:.3rem .4rem;
@@ -367,7 +374,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--cyan);outline-of
 .card .ico{grid-row:1/3}
 .card-cat{font-size:.88rem;font-weight:600;color:hsl(var(--h,190) 100% 78%)}
 .card-sum,.card-goal{color:#cfe6f7;line-height:1.25}
-.card-goal{display:none}                                     /* solo en pantallas altas; en el resto se lee en la vista rápida */
+.card-goal{display:none}                                     /* solo donde cabe (14a); en el resto se lee en la vista rápida */
 .empty{flex:1;display:grid;place-content:center;justify-items:center;gap:1rem;font-size:1.2rem}
 .pager{display:flex;justify-content:center;align-items:center;gap:1rem;min-height:2rem}
 .pager.single{visibility:hidden}
@@ -417,6 +424,9 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--cyan);outline-of
 @media (min-height:56em) and (min-aspect-ratio:3/2){
   .featured{grid-template-columns:11rem minmax(0,1fr)}
   .grid{grid-auto-rows:minmax(auto,20rem)}
+}
+/* Las tarjetas del listado enseñan también el resultado, si cabe sin añadir páginas */
+@media (min-height:48em) and (min-width:80em) and (min-aspect-ratio:3/2){
   .card{grid-template-rows:auto auto 1fr auto auto}
   .card-goal{display:block}
 }
@@ -548,6 +558,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--cyan);outline-of
   .site-header nav a{padding:.1rem .15rem;letter-spacing:0;font-size:.88rem}
   .logo svg{width:1.7rem;height:1.7rem}
   .course{display:none}
+  .site-footer{column-gap:.5rem;font-size:.875rem}            /* a 360 px el pie cabe en una línea también con los dos nombres del HTML */
+  .site-footer a{padding-inline:.4rem}
   .home{--sw:min(100vw,calc(var(--main)*.4*4/3));grid-template-columns:minmax(0,1fr)}
   .info{grid-area:2/1;margin:.3rem .4rem}
   .acts .btn-neon{padding-inline:.5rem;letter-spacing:.02em}

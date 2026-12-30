@@ -101,7 +101,7 @@
       <header>
         <p class="eyebrow" data-i18n="home.general">General information</p>
         <h2 data-i18n="home.welcome">Welcome</h2>
-        <p class="lead" data-profile="intro">A portfolio where every slice of the holographic pizza is an area of work.</p>
+        <p class="lead" data-profile="intro">We study network systems administration at the Institut Tecnològic de Barcelona. This is our work, served in seven slices.</p>
       </header>
       <h2 class="sub" data-i18n="home.featured">Featured projects</h2>
       <article class="featured" data-featured="0">
@@ -145,7 +145,7 @@
         <div class="tabpanel" role="tabpanel" id="p-proj" aria-labelledby="t-proj" hidden><div id="cat-projects"></div></div>
         <div class="tabpanel" role="tabpanel" id="p-stack" aria-labelledby="t-stack" tabindex="0" hidden>
           <p data-i18n="cat.stackintro">What this slice is made of:</p>
-          <div id="cat-stack"></div>
+          <ul class="tags-l" id="cat-stack"></ul>
           <dl class="sheet" id="cat-facts" hidden></dl>
         </div>
       </div>
@@ -172,6 +172,7 @@
 <!-- ================= PIE (igual en todas las páginas; los datos salen de js/data.js) ================= -->
 <footer class="site-footer">
   <p>© 2026 <span data-profile="name">Gabriel Ponzi &amp; Adam Bouaichi</span><span class="course"> · <span data-i18n="footer.course">TA05 · ITB</span></span></p>
+  <noscript><p class="noscript">This portfolio needs JavaScript turned on.</p></noscript>
   <nav aria-label="Links" data-i18n-attr="aria-label:footer.links">
     <ul id="social">
       <li><a href="https://github.com/ITB2627-PonziGabriel/ta05-g3-PonziGabriel-AdamBouaichi-3">Repository</a></li>
@@ -179,7 +180,6 @@
     </ul>
   </nav>
 </footer>
-<noscript><p class="noscript">This portfolio needs JavaScript turned on.</p></noscript>
 
 <!-- ================= CONTACTO (<dialog>): lo abren el vaso, la tecla 0 y el menú =================
      FUNCIONALIDAD 2 (js/contact.js): validación del formulario mientras se escribe -->
@@ -192,53 +192,53 @@
       <p data-i18n="c.lead">Tell me what you need. Fields with * are required.</p>
     </header>
     <div class="fields">
-        <p class="field">
-          <label for="c-name"><span data-i18n="c.name">Name</span> <abbr title="required" data-i18n-attr="title:c.required">*</abbr></label>
-          <!-- Empieza por letra; después letras, espacios, apóstrofos, guiones o punto volado -->
-          <input id="c-name" name="name" type="text" required minlength="2" maxlength="60" autocomplete="name"
-                 pattern="[A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ'’· \-]{1,59}"
-                 placeholder="Your full name" data-i18n-attr="placeholder:c.phname" aria-describedby="c-name-msg">
-          <span class="msg" id="c-name-msg"></span>
-        </p>
-        <p class="field">
-          <label for="c-email"><span data-i18n="c.email">Email</span> <abbr title="required" data-i18n-attr="title:c.required">*</abbr></label>
-          <!-- usuario + @ + dominio con al menos un punto: name@domain.com -->
-          <input id="c-email" name="email" type="email" required maxlength="80" autocomplete="email"
-                 pattern="[A-Za-z0-9._%+\-]+@([A-Za-z0-9\-]+\.)+[A-Za-z]{2,}"
-                 placeholder="name@domain.com" aria-describedby="c-email-msg">
-          <span class="msg" id="c-email-msg"></span>
-        </p>
-        <p class="field">
-          <label for="c-phone"><span data-i18n="c.phone">Phone</span> <small data-i18n="c.optional">(optional)</small></label>
-          <!-- prefijo opcional (+34) y de 9 a 12 dígitos, con espacios sueltos si se quiere -->
-          <input id="c-phone" name="phone" type="tel" maxlength="20" autocomplete="tel"
-                 pattern="(\+[0-9]{1,3} ?)?([0-9] ?){8,11}[0-9]"
-                 placeholder="+34 600 123 456" aria-describedby="c-phone-msg">
-          <span class="msg" id="c-phone-msg"></span>
-        </p>
-        <p class="field">
-          <label for="c-subject"><span data-i18n="c.subject">Subject</span> <abbr title="required" data-i18n-attr="title:c.required">*</abbr></label>
-          <select id="c-subject" name="subject" required aria-describedby="c-subject-msg">
-            <option value="" data-i18n="c.s0">Choose a subject…</option>
-            <option value="project" data-i18n="c.s1">Project proposal</option>
-            <option value="team" data-i18n="c.s2">Teamwork</option>
-            <option value="placement" data-i18n="c.s3">Work placement</option>
-            <option value="question" data-i18n="c.s4">Question</option>
-          </select>
-          <span class="msg" id="c-subject-msg"></span>
-        </p>
-        <p class="field wide">
-          <label for="c-message"><span data-i18n="c.message">Message</span> <abbr title="required" data-i18n-attr="title:c.required">*</abbr></label>
-          <textarea id="c-message" name="message" rows="3" required minlength="20" maxlength="600"
-                    placeholder="At least 20 characters" data-i18n-attr="placeholder:c.phmessage" aria-describedby="c-message-msg"></textarea>
-          <span class="msg" id="c-message-msg"></span>
-          <span class="count" id="c-count" aria-hidden="true">0 / 600</span>
-        </p>
-        <p class="field wide check">
-          <label for="c-privacy"><input id="c-privacy" name="privacy" type="checkbox" required aria-describedby="c-privacy-msg">
-            <span><span data-i18n="c.privacy">I agree to the use of this data to answer my message.</span> <abbr title="required" data-i18n-attr="title:c.required">*</abbr></span></label>
-          <span class="msg" id="c-privacy-msg"></span>
-        </p>
+      <p class="field">
+        <label for="c-name"><span data-i18n="c.name">Name</span> <abbr title="required" data-i18n-attr="title:c.required">*</abbr></label>
+        <!-- Empieza por letra; después letras, espacios, apóstrofos, guiones o punto volado -->
+        <input id="c-name" name="name" type="text" required minlength="2" maxlength="60" autocomplete="name"
+               pattern="[A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ'’· \-]{1,59}"
+               placeholder="Your full name" data-i18n-attr="placeholder:c.phname" aria-describedby="c-name-msg">
+        <span class="msg" id="c-name-msg"></span>
+      </p>
+      <p class="field">
+        <label for="c-email"><span data-i18n="c.email">Email</span> <abbr title="required" data-i18n-attr="title:c.required">*</abbr></label>
+        <!-- usuario + @ + dominio con al menos un punto: name@domain.com -->
+        <input id="c-email" name="email" type="email" required maxlength="80" autocomplete="email"
+               pattern="[A-Za-z0-9._%+\-]+@([A-Za-z0-9\-]+\.)+[A-Za-z]{2,}"
+               placeholder="name@domain.com" aria-describedby="c-email-msg">
+        <span class="msg" id="c-email-msg"></span>
+      </p>
+      <p class="field">
+        <label for="c-phone"><span data-i18n="c.phone">Phone</span> <small data-i18n="c.optional">(optional)</small></label>
+        <!-- prefijo opcional (+34) y de 9 a 12 dígitos, con espacios sueltos si se quiere -->
+        <input id="c-phone" name="phone" type="tel" maxlength="20" autocomplete="tel"
+               pattern="(\+[0-9]{1,3} ?)?([0-9] ?){8,11}[0-9]"
+               placeholder="+34 600 123 456" aria-describedby="c-phone-msg">
+        <span class="msg" id="c-phone-msg"></span>
+      </p>
+      <p class="field">
+        <label for="c-subject"><span data-i18n="c.subject">Subject</span> <abbr title="required" data-i18n-attr="title:c.required">*</abbr></label>
+        <select id="c-subject" name="subject" required aria-describedby="c-subject-msg">
+          <option value="" data-i18n="c.s0">Choose a subject…</option>
+          <option value="project" data-i18n="c.s1">Project proposal</option>
+          <option value="team" data-i18n="c.s2">Teamwork</option>
+          <option value="placement" data-i18n="c.s3">Work placement</option>
+          <option value="question" data-i18n="c.s4">Question</option>
+        </select>
+        <span class="msg" id="c-subject-msg"></span>
+      </p>
+      <p class="field wide">
+        <label for="c-message"><span data-i18n="c.message">Message</span> <abbr title="required" data-i18n-attr="title:c.required">*</abbr></label>
+        <textarea id="c-message" name="message" rows="3" required minlength="20" maxlength="600"
+                  placeholder="At least 20 characters" data-i18n-attr="placeholder:c.phmessage" aria-describedby="c-message-msg"></textarea>
+        <span class="msg" id="c-message-msg"></span>
+        <span class="count" id="c-count" aria-hidden="true">0 / 600</span>
+      </p>
+      <p class="field wide check">
+        <label for="c-privacy"><input id="c-privacy" name="privacy" type="checkbox" required aria-describedby="c-privacy-msg">
+          <span><span data-i18n="c.privacy">I agree to the use of this data to answer my message.</span> <abbr title="required" data-i18n-attr="title:c.required">*</abbr></span></label>
+        <span class="msg" id="c-privacy-msg"></span>
+      </p>
     </div>
     <footer>
       <button class="btn-neon" id="c-send" type="submit" data-i18n="c.send">Send message</button>

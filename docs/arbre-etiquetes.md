@@ -81,7 +81,7 @@ main#main
 │       │   │   └── div#cat-projects
 │       │   └── div#p-stack [tabpanel]
 │       │       ├── p
-│       │       ├── div#cat-stack
+│       │       ├── ul#cat-stack
 │       │       └── dl#cat-facts
 │       └── footer.acts
 │           ├── a#cat-link

@@ -58,7 +58,7 @@
     fillTable($('d-results'), d.results);
     $('t-results').textContent = t(p.measured ? 'detail.results' : 'detail.goals');
     fillSheet($('d-sheet'), d.sheet);
-    $('d-tags').replaceChildren(tagList(p.stack));
+    fillTags($('d-tags'), p.stack);
     [...dots.children].forEach((li, k) => li.firstChild.setAttribute('aria-label', t('detail.shot', { n: k + 1, total: d.gallery.length })));
     neighbour($('d-prev'), -1); neighbour($('d-next'), 1);
     showShot(current);

@@ -82,6 +82,7 @@
 <!-- ================= PIE (igual en todas las páginas; los datos salen de js/data.js) ================= -->
 <footer class="site-footer">
   <p>© 2026 <span data-profile="name">Gabriel Ponzi &amp; Adam Bouaichi</span><span class="course"> · <span data-i18n="footer.course">TA05 · ITB</span></span></p>
+  <noscript><p class="noscript">This portfolio needs JavaScript turned on.</p></noscript>
   <nav aria-label="Links" data-i18n-attr="aria-label:footer.links">
     <ul id="social">
       <li><a href="https://github.com/ITB2627-PonziGabriel/ta05-g3-PonziGabriel-AdamBouaichi-3">Repository</a></li>
@@ -89,7 +90,6 @@
     </ul>
   </nav>
 </footer>
-<noscript><p class="noscript">This portfolio needs JavaScript turned on.</p></noscript>
 
 <!-- Molde de cada tarjeta: js/projects.js lo clona una vez por proyecto de js/data.js -->
 <template id="card-tpl">
@@ -116,7 +116,7 @@
     </header>
     <p id="quick-text"></p>
     <dl class="sheet wide" id="quick-sheet"></dl>
-    <div id="quick-tags"></div>
+    <ul class="tags-l" id="quick-tags"></ul>
     <footer>
       <button class="nav-btn" id="quick-prev" type="button" aria-label="Previous project" data-i18n-attr="aria-label:quick.prev">‹</button>
       <button class="nav-btn" id="quick-next" type="button" aria-label="Next project" data-i18n-attr="aria-label:quick.next">›</button>

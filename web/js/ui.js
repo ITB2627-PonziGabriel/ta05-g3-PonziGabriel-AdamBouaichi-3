@@ -31,11 +31,10 @@ function icon(name){
   return s;
 }
 
-/* Lista de tecnologías en forma de etiquetas */
-function tagList(stack){
-  const ul = el('ul', 'tags-l'); ul.setAttribute('aria-label', t('label.stack'));
-  stack.forEach(s => ul.append(el('li', null, s)));
-  return ul;
+/* Rellena una lista <ul> con las tecnologías, en forma de etiquetas */
+function fillTags(ul, stack){
+  ul.setAttribute('aria-label', t('label.stack'));
+  ul.replaceChildren(...stack.map(s => el('li', null, s)));
 }
 /* Filas término / valor de una ficha <dl> */
 function fillSheet(dl, rows){

@@ -413,7 +413,7 @@ function renderInfo(){
     a.append(icon(p.icon), el('h3', null, tx(p.title)), el('p', null, tx(p.summary)), link);
     return a;
   }));
-  $('cat-stack').replaceChildren(tagList(s.stack));
+  fillTags($('cat-stack'), s.stack);
   $('cat-facts').hidden = active !== SLICES.length - 1;                      // la última porción (sobre mí) añade la ficha personal
   $('cat-link').href = 'projectes.html?cat=' + s.id;
   cat.classList.remove('fx'); void cat.offsetWidth; cat.classList.add('fx');   // reinicia la animación de entrada
