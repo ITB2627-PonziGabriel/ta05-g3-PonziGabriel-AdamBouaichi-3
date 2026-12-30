@@ -1,19 +1,23 @@
 'use strict';
 /* =====================================================================
-   PIZZA HOLOGRÁFICA · lógica
-   Índice:  1 Configuración · 2 Datos del portfolio · 3 Referencias y geometría
-            4 Capas SVG, vaso y dock · 5 Porción 3D · 6 Estado (porción / vaso)
-            7 Detalle dinámico · 8 Panel y modal · 9 Formulario de contacto
-            10 Eventos · 11 Arranque
+   FUNCIONALIDAD 1 · Pizza holográfica interactiva (index.html)
+   ---------------------------------------------------------------------
+   · Cada porción es un polígono SVG medido sobre la imagen: se puede pulsar
+     con ratón, dedo o teclado.
+   · Al elegirla, vuela en 3D fuera de la pizza (capas de <canvas> apiladas
+     en el eje Z), deja un hueco con la textura de la mesa y su contenido
+     aparece en el panel. El vaso abre el formulario de contacto.
+   Funciones: select() · restore() · go() · selectGlass() · buildStack() · frames()
+   Índice:  1 Configuración y geometría · 2 Capas SVG, vaso y dock · 3 Etiqueta
+            4 Porción 3D · 5 Estado · 6 Panel de información · 7 Eventos · 8 Arranque
+   Los textos están en js/data.js y js/i18n.js.
    ===================================================================== */
+(function holographicPizza(){
 
 /* ---------------------------------------------------------------------
-   1. CONFIGURACIÓN  (rutas de imagen y ajustes visuales)
+   1. CONFIGURACIÓN Y GEOMETRÍA
    --------------------------------------------------------------------- */
 const CONFIG = {
-  IMG_FULL:     'pizza-completa.png',     // escena base: vaso + pizza entera + mesa despejada (se usa)
-  IMG_SELECTED: 'pizza-seleccionada.png', // referencia visual de la porción flotante + panel (solo referencia, no se carga)
-
   /* Vista previa de la porción extraída (coordenadas en px de la imagen 1448×1086).
      Todas las porciones quedan con la corteza hacia arriba-derecha y la punta hacia
      abajo-izquierda. Si lo quieres al revés, cambia CRUST_ANGLE a 135.                 */
@@ -29,104 +33,6 @@ const CONFIG = {
   CACHE_STACKS: 3      // porciones 3D que se mantienen en memoria
 };
 
-/* ---------------------------------------------------------------------
-   2. DATOS DEL PORTFOLIO — edita aquí textos, etiquetas, fichas y enlaces
-      Cada ítem enlaza a una página de detalle (page): projecte1.html, projecte2.html,
-      projectes.html o un ancla (#contacto).
-   --------------------------------------------------------------------- */
-const ICONS = {
-  code:'<path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/>',
-  layers:'<path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/>',
-  cube:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/>',
-  play:'<circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.5-6 3.5z"/>',
-  chip:'<rect x="7" y="7" width="10" height="10"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/>',
-  spark:'<path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"/>',
-  tag:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1"/>',
-  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/>',
-  mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
-  pen:'<path d="M4 20l4-1 11-11-3-3L5 16z"/>',
-  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
-  wave:'<path d="M3 12c2-6 4-6 6 0s4 6 6 0 4-6 6 0"/>'
-};
-
-const SLICES = [
-  { id:'desarrollo-web', n:'01', name:'Desarrollo Web', hue:190,
-    intro:'Aplicaciones y sitios web rápidos, accesibles y mantenibles. Trabajo de punta a punta: desde la maquetación semántica hasta las APIs y el despliegue, cuidando el rendimiento, el SEO y la accesibilidad.',
-    highlights:['HTML semántico y CSS moderno, sin dependencias innecesarias','JavaScript con foco en rendimiento y accesibilidad (WCAG 2.2)','APIs REST, autenticación y bases de datos listas para producción'],
-    ficha:[['Nivel','Avanzado'],['Experiencia','5 años'],['Stack','JS · React · Node · PostgreSQL'],['Herramientas','Vite · Git · Docker'],['Entregables','Código, documentación y despliegue']],
-    items:[
-      {icon:'code',  title:'Apps SPA', desc:'Interfaces rápidas y accesibles.', tags:['JavaScript','React','Vite'], detail:'Aplicaciones de una sola página con foco en rendimiento, accesibilidad y una experiencia fluida.', page:'projecte1.html'},
-      {icon:'globe', title:'Sitios Jamstack', desc:'Contenido estático + APIs.', tags:['Astro','Node','CMS'], detail:'Webs corporativas y editoriales pre-renderizadas con cargas casi instantáneas.', page:'projecte2.html'},
-      {icon:'layers',title:'APIs & Backend', desc:'Servicios escalables.', tags:['Node','PostgreSQL','REST'], detail:'Diseño de APIs limpias, autenticación y bases de datos listas para producción.', page:'projectes.html'}
-    ]},
-  { id:'diseno-ui-ux', n:'02', name:'Diseño UI/UX', hue:215,
-    intro:'Interfaces claras y con personalidad: investigación, prototipado y sistemas de diseño que escalan. Cada decisión se valida con usuarios reales y con datos, no con intuiciones.',
-    highlights:['Sistemas de diseño con tokens y componentes reutilizables','Prototipos interactivos para validar antes de programar','Tests de usabilidad y mejora continua'],
-    ficha:[['Nivel','Avanzado'],['Experiencia','4 años'],['Stack','Figma · Tokens · Storybook'],['Herramientas','Figma · Maze · Miro'],['Entregables','Prototipos y guías de estilo']],
-    items:[
-      {icon:'pen',   title:'Sistemas de diseño', desc:'Componentes coherentes.', tags:['Figma','Tokens'], detail:'Librerías de componentes y guías de estilo que escalan con el producto.', page:'projecte1.html'},
-      {icon:'layers',title:'Prototipado', desc:'Flujos interactivos.', tags:['Figma','Principle'], detail:'Prototipos navegables para validar ideas antes de escribir una sola línea de código.', page:'projecte2.html'},
-      {icon:'spark', title:'Investigación UX', desc:'Decisiones con datos.', tags:['Tests','Entrevistas'], detail:'Pruebas de usabilidad y entrevistas que guían cada iteración del diseño.', page:'projectes.html'}
-    ]},
-  { id:'proyectos-3d', n:'03', name:'Proyectos 3D', hue:285,
-    intro:'Escenas e imágenes 3D para web y producto: del modelado a la publicación en el navegador con WebGL, cuidando el peso de los assets y el rendimiento en móvil.',
-    highlights:['Escenas WebGL interactivas con Three.js','Modelado, texturizado e iluminación en Blender','Visualización de datos en tres dimensiones'],
-    ficha:[['Nivel','Intermedio-avanzado'],['Experiencia','3 años'],['Stack','Three.js · GLSL'],['Herramientas','Blender · Substance'],['Formatos','glTF · FBX · PNG']],
-    items:[
-      {icon:'cube',  title:'Escenas WebGL', desc:'3D en el navegador.', tags:['Three.js','GLSL'], detail:'Experiencias 3D interactivas optimizadas para móvil y escritorio.', page:'projecte1.html'},
-      {icon:'spark', title:'Modelado & Render', desc:'Assets de alta calidad.', tags:['Blender','Substance'], detail:'Modelado, texturizado e iluminación para producto, arquitectura y arte conceptual.', page:'projecte2.html'},
-      {icon:'globe', title:'Visualización de datos', desc:'Datos en tres dimensiones.', tags:['D3','Three.js'], detail:'Representaciones espaciales de datos complejos.', page:'projectes.html'}
-    ]},
-  { id:'hardware-iot', n:'04', name:'Hardware & IoT', hue:28,
-    intro:'Prototipos electrónicos conectados: firmware, sensores y paneles que muestran los datos en tiempo real. Pensado para bajo consumo, fiabilidad y mantenimiento sencillo.',
-    highlights:['Firmware en C++ para microcontroladores ESP32','Telemetría con MQTT y paneles Grafana','Interfaces web para controlar dispositivos'],
-    ficha:[['Nivel','Intermedio'],['Experiencia','3 años'],['Stack','ESP32 · C++ · MQTT'],['Herramientas','PlatformIO · KiCad'],['Protocolos','MQTT · WebSocket · I²C']],
-    items:[
-      {icon:'chip',  title:'Prototipos embebidos', desc:'Del esquema a la placa.', tags:['ESP32','C++'], detail:'Firmware y electrónica para dispositivos conectados de bajo consumo.', page:'projecte2.html'},
-      {icon:'wave',  title:'Sensores & telemetría', desc:'Datos en tiempo real.', tags:['MQTT','Grafana'], detail:'Pipelines de sensores con paneles de monitorización en vivo.', page:'projecte1.html'},
-      {icon:'code',  title:'Dashboards', desc:'Control remoto.', tags:['WebSocket','Node'], detail:'Interfaces web para controlar y visualizar dispositivos físicos.', page:'projectes.html'}
-    ]},
-  { id:'creative-coding', n:'05', name:'Creative Coding', hue:320,
-    intro:'Código como medio artístico: arte generativo, visuales que reaccionan al sonido y shaders que convierten la GPU en un lienzo. Aquí es donde el experimento manda.',
-    highlights:['Arte generativo con p5.js y Canvas','Visuales audio-reactivos con WebAudio','Efectos y texturas procedurales con GLSL'],
-    ficha:[['Nivel','Intermedio-avanzado'],['Experiencia','3 años'],['Stack','p5.js · WebGL · GLSL'],['Herramientas','Canvas · WebAudio'],['Salida','Web y vídeo']],
-    items:[
-      {icon:'spark', title:'Arte generativo', desc:'Algoritmos que crean.', tags:['p5.js','Canvas'], detail:'Piezas visuales generadas por código: ruido, partículas y sistemas emergentes.', page:'projecte1.html'},
-      {icon:'wave',  title:'Audio reactivo', desc:'Visuales que respiran.', tags:['WebAudio','Shaders'], detail:'Visualizaciones que responden al sonido en tiempo real.', page:'projecte2.html'},
-      {icon:'code',  title:'Shaders', desc:'GPU como lienzo.', tags:['GLSL','WebGL'], detail:'Efectos y texturas procedurales ejecutados íntegramente en la GPU.', page:'projectes.html'}
-    ]},
-  { id:'motion-animacion', n:'06', name:'Motion & Animación', hue:255,
-    intro:'Movimiento con intención: micro-interacciones que dan feedback, piezas de motion graphics y narrativas guiadas por el scroll que cuentan una historia sin cansar.',
-    highlights:['Micro-interacciones con CSS y GSAP','Motion graphics exportables a Lottie','Experiencias de scroll storytelling'],
-    ficha:[['Nivel','Avanzado'],['Experiencia','4 años'],['Stack','CSS · GSAP · Lottie'],['Herramientas','After Effects · Rive'],['Entregables','Animaciones y prototipos']],
-    items:[
-      {icon:'play',  title:'Micro-interacciones', desc:'Detalles que enamoran.', tags:['CSS','GSAP'], detail:'Animaciones sutiles que dan feedback y personalidad a la interfaz.', page:'projecte1.html'},
-      {icon:'wave',  title:'Motion graphics', desc:'Historias en movimiento.', tags:['After Effects','Lottie'], detail:'Piezas animadas para producto, redes y presentaciones.', page:'projecte2.html'},
-      {icon:'layers',title:'Scroll storytelling', desc:'Narrativa al desplazar.', tags:['GSAP','ScrollTrigger'], detail:'Experiencias web narrativas guiadas por el scroll.', page:'projectes.html'}
-    ]},
-  { id:'sobre-mi-contacto', n:'07', name:'Sobre mí & Contacto', hue:160,
-    intro:'Desarrollador creativo con pasión por las interfaces que parecen ciencia ficción. Me gusta unir diseño, código y una dosis de locura técnica para que lo difícil parezca sencillo.',
-    highlights:['Perfil profesional y trayectoria','Forma de trabajo: iteraciones cortas y comunicación clara','Contacto directo mediante el formulario (o el vaso holográfico)'],
-    ficha:[['Perfil','Desarrollador creativo'],['Modalidad','Remoto / híbrido'],['Idiomas','Castellano · Inglés'],['Respuesta','En menos de 48 h'],['Disponibilidad','Proyectos y colaboraciones']],
-    items:[
-      {icon:'user',  title:'Perfil', desc:'Quién soy y cómo trabajo.', tags:['Bio','CV'], detail:'Desarrollador creativo con pasión por las interfaces que parecen ciencia ficción.', page:'projectes.html'},
-      {icon:'mail',  title:'Contacto', desc:'Hablemos de tu proyecto.', tags:['Email','Formulario'], detail:'Escríbeme y cuéntame tu idea; respondo en menos de 48 horas.', page:'#contacto'}
-    ]}
-];
-
-/* Proyectos destacados (se muestran cuando no hay ninguna porción seleccionada) */
-const FEATURED = [
-  { icon:'cube', hue:190, title:'Pizza Holográfica · Portfolio 3D', desc:'Este mismo portfolio interactivo.',
-    detail:'Escena SVG de precisión milimétrica con porciones 3D extruidas por capas, zonas clicables exactas, navegación por teclado y diseño responsive.',
-    tags:['HTML5','CSS3','JavaScript','SVG','Canvas'], page:'projecte1.html' },
-  { icon:'chip', hue:28, title:'Panel IoT en tiempo real', desc:'Sensores ESP32 conectados.',
-    detail:'Telemetría por MQTT con un panel web que se actualiza en vivo y permite controlar dispositivos de forma remota.',
-    tags:['ESP32','MQTT','WebSocket','Grafana'], page:'projecte2.html' }
-];
-
-/* Ficha del portfolio (vista general) */
-const GENERAL_FICHA = [['Áreas','7 categorías'],['Destacados','2 proyectos'],['Tecnologías','HTML · CSS · JS · SVG'],['Interacción','Ratón, teclado y táctil'],['Contacto','Vaso holográfico o formulario']];
-
 /* Geometría exacta de cada porción, medida sobre pizza-completa.png (1448×1086):
    apex = vértice central · crop = contorno para recortar/clic · hole = contorno del hueco.
    No hace falta tocarla salvo que cambies la imagen. */
@@ -135,28 +41,18 @@ const GEOM = [{"apex":[718,502],"tight":[[500,358],[500,369],[718,502],[700,275]
 /* Vaso holográfico (acceso a contacto): contorno de pajita + vaso + base, medido sobre la misma imagen.
    ring = elipse de la base donde aparece el anillo pulsante. */
 const GLASS = {
-  n: '00', id: 'contacto', name: 'Contacto / Comms',
+  n: '00', id: 'contact',
   poly: [[366,147],[329,181],[285,213],[274,224],[268,237],[188,237],[153,243],[126,259],[116,281],[127,351],[141,392],[152,433],[160,474],[165,517],[163,520],[133,534],[117,549],[110,561],[108,580],[114,595],[129,611],[156,626],[183,634],[201,637],[239,638],[264,635],[281,631],[309,620],[323,611],[335,599],[341,589],[344,580],[344,568],[338,553],[323,537],[309,528],[291,521],[289,518],[315,299],[314,269],[303,245],[302,227],[317,210],[373,166],[379,156]],
   ring: { cx: 226, cy: 574, rx: 118, ry: 64 }
 };
 
-/* ---------------------------------------------------------------------
-   3. REFERENCIAS Y GEOMETRÍA
-   --------------------------------------------------------------------- */
 const IW = 1448, IH = 1086, K = 1000 / IW, NS = 'http://www.w3.org/2000/svg';
-const $ = id => document.getElementById(id);
 const stage = $('stage'), bg = $('bg'), holesSvg = $('holes'), hitsSvg = $('hits'),
-      fly = $('fly'), stack = $('stack'), tip = $('tip'), panel = $('panel'),
-      modal = $('modal'), scrim = $('scrim'), err = $('err'), loader = $('loader'),
-      dock = $('dock'), btnRestore = $('btnRestore'), glassRing = stage.querySelector('.glass-ring'),
-      detalleBody = $('detalle-body'), detalleStatus = $('detalle-status');
-const BASE_TITLE = document.title;
+      fly = $('fly'), stack = $('stack'), tip = $('tip'), loader = $('loader'),
+      dock = $('dock'), btnRestore = $('btnRestore'), btnKeys = $('btnKeys'), glassRing = stage.querySelector('.glass-ring');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-const smooth = () => (reduceMotion.matches ? 'auto' : 'smooth');
 const deg = r => r * 180 / Math.PI, rad = d => d * Math.PI / 180;
 const ptsStr = p => p.map(q => q.join(',')).join(' ');
-/* Crea un elemento con clase y texto (textContent: seguro frente a inyección) */
-function el(tag, cls, text){ const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 
 function centroid(p){
   let a = 0, cx = 0, cy = 0;
@@ -167,6 +63,8 @@ function centroid(p){
   a /= 2; return [cx / (6 * a), cy / (6 * a)];
 }
 
+/* Cada porción = categoría de js/data.js + su geometría */
+const SLICES = CATEGORIES.map((c, i) => ({ ...c, n: '0' + (i + 1) }));
 SLICES.forEach((s, i) => {
   s.pts = GEOM[i].crop; s.holePts = GEOM[i].hole; s.apex = GEOM[i].apex;
   const xs = s.pts.map(p => p[0]), ys = s.pts.map(p => p[1]);
@@ -179,39 +77,53 @@ SLICES.forEach((s, i) => {
   s.phiFlat = deg(Math.atan2((s.c[1] - s.apex[1]) / Q, s.c[0] - s.apex[0]));   // dirección punta → corteza en ese plano
 });
 GLASS.c = [226, 400];                                                         // punto de anclaje de la etiqueta
+const labelOf = s => (s === GLASS ? t('home.glass') : tx(s.name));
 
 /* ---------------------------------------------------------------------
-   4. CAPAS SVG (huecos, zonas clicables, vaso) Y DOCK DE NAVEGACIÓN
+   2. CAPAS SVG (huecos, zonas clicables, vaso) Y DOCK DE NAVEGACIÓN
    --------------------------------------------------------------------- */
 const gH = document.createElementNS(NS, 'g'); gH.setAttribute('transform', 'scale(' + K + ')');
 const gT = document.createElementNS(NS, 'g'); gT.setAttribute('transform', 'scale(' + K + ')');
 holesSvg.appendChild(gH); hitsSvg.appendChild(gT);
 
-(function addPlatePattern(){          // patrón con un trozo limpio de la mesa para rellenar los huecos
+/* Patrón con un trozo limpio de la mesa para rellenar los huecos (usa la imagen ya cargada: WebP o PNG) */
+function addPlatePattern(){
   const pp = CONFIG.PLATE_PATCH, d = document.createElementNS(NS, 'defs');
   d.innerHTML = '<pattern id="plate" patternUnits="userSpaceOnUse" x="0" y="0" width="' + pp.size + '" height="' + pp.size + '">' +
-    '<image href="' + CONFIG.IMG_FULL + '" x="' + (-pp.x) + '" y="' + (-pp.y) + '" width="' + IW + '" height="' + IH + '" preserveAspectRatio="none"/></pattern>';
+    '<image x="' + (-pp.x) + '" y="' + (-pp.y) + '" width="' + IW + '" height="' + IH + '" preserveAspectRatio="none"/></pattern>';
+  d.querySelector('image').setAttribute('href', bg.currentSrc || bg.src);
   holesSvg.insertBefore(d, holesSvg.firstChild);
-})();
+}
 
 const hits = [], chips = [];
 let glassOn = false;
 
+function polygon(points, cls){
+  const q = document.createElementNS(NS, 'polygon');
+  q.setAttribute('points', ptsStr(points)); q.setAttribute('class', cls); q.setAttribute('vector-effect', 'non-scaling-stroke');
+  return q;
+}
+/* Convierte un polígono en un botón accesible (clic, Intro o espacio) */
+function asButton(poly, action){
+  poly.setAttribute('tabindex', '0'); poly.setAttribute('role', 'button');
+  poly.addEventListener('click', e => { e.stopPropagation(); action(); });
+  poly.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); action(); } });
+}
+function dockChip(n, cls, action){
+  const b = el('button', cls); b.type = 'button';
+  b.append(el('span', 'n', n), el('span', 'nm'));
+  b.addEventListener('click', action);
+  return b;
+}
+
 /* --- 7 porciones: hueco + zona clicable + botón del dock --- */
 SLICES.forEach((s, i) => {
   const g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'hole-g');
-  [['hole-tex', s.holePts], ['hole-tint', s.holePts], ['hole-glow', s.pts], ['hole-ring', s.pts]].forEach(([cls, pp]) => {
-    const q = document.createElementNS(NS, 'polygon');
-    q.setAttribute('points', ptsStr(pp)); q.setAttribute('class', cls); g.appendChild(q);
-  });
+  g.append(polygon(s.holePts, 'hole-tex'), polygon(s.holePts, 'hole-tint'), polygon(s.pts, 'hole-glow'), polygon(s.pts, 'hole-ring'));
   s.hole = g; gH.appendChild(g);
 
-  const h = document.createElementNS(NS, 'polygon');
-  h.setAttribute('points', ptsStr(s.pts)); h.setAttribute('class', 'hit');
-  h.setAttribute('tabindex', '0'); h.setAttribute('role', 'button');
-  h.setAttribute('aria-label', s.n + '. ' + s.name);
-  h.addEventListener('click', e => { e.stopPropagation(); toggle(i); });
-  h.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggle(i); } });
+  const h = polygon(s.pts, 'hit');
+  asButton(h, () => toggle(i));
   h.addEventListener('pointerenter', e => { showTip(s, e); chips[i].classList.add('hot'); });
   h.addEventListener('pointermove', moveTip);
   h.addEventListener('pointerleave', () => { tip.classList.remove('on'); chips[i].classList.remove('hot'); });
@@ -219,40 +131,29 @@ SLICES.forEach((s, i) => {
   h.addEventListener('blur', () => tip.classList.remove('on'));
   gT.appendChild(h); hits.push(h);
 
-  const b = document.createElement('button');
-  b.type = 'button'; b.className = 'chip'; b.title = s.n + ' · ' + s.name;
-  b.innerHTML = '<span class="n"></span><span class="nm"></span>';
-  b.children[0].textContent = s.n; b.children[1].textContent = s.name;
-  b.addEventListener('click', e => { e.stopPropagation(); toggle(i); });
-  b.addEventListener('pointerenter', () => hits[i].classList.add('hot'));
-  b.addEventListener('pointerleave', () => hits[i].classList.remove('hot'));
+  const b = dockChip(s.n, 'chip', () => toggle(i));
+  b.addEventListener('pointerenter', () => h.classList.add('hot'));
+  b.addEventListener('pointerleave', () => h.classList.remove('hot'));
   dock.insertBefore(b, btnRestore); chips.push(b);
 });
 
 /* --- Vaso holográfico: zona clicable (contorno exacto) + botón "00" en el dock --- */
-const glassHit = document.createElementNS(NS, 'polygon');
-glassHit.setAttribute('points', ptsStr(GLASS.poly)); glassHit.setAttribute('class', 'hit hit-glass');
-glassHit.setAttribute('tabindex', '0'); glassHit.setAttribute('role', 'link');
-glassHit.setAttribute('aria-label', GLASS.n + '. ' + GLASS.name + ': ir al formulario de contacto');
+const glassHit = polygon(GLASS.poly, 'hit hit-glass');
+glassHit.setAttribute('aria-haspopup', 'dialog');
+asButton(glassHit, selectGlass);
 gT.appendChild(glassHit);
-
-const chipGlass = document.createElement('button');
-chipGlass.type = 'button'; chipGlass.className = 'chip glass'; chipGlass.title = GLASS.n + ' · ' + GLASS.name;
-chipGlass.innerHTML = '<span class="n"></span><span class="nm"></span>';
-chipGlass.children[0].textContent = GLASS.n; chipGlass.children[1].textContent = 'Contacto';
+const chipGlass = dockChip(GLASS.n, 'chip glass', selectGlass);
+chipGlass.setAttribute('aria-haspopup', 'dialog');
 dock.insertBefore(chipGlass, dock.firstChild);
 
-function setGlassHot(on){ stage.classList.toggle('glass-hot', on); chipGlass.classList.toggle('hot', on); glassHit.classList.toggle('hot', on); }
-glassHit.addEventListener('click', e => { e.stopPropagation(); selectGlass(); });
-glassHit.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); selectGlass(); } });
-glassHit.addEventListener('pointerenter', e => { showTip(GLASS, e); stage.classList.add('glass-hot'); chipGlass.classList.add('hot'); });
+const glassHot = on => { stage.classList.toggle('glass-hot', on); chipGlass.classList.toggle('hot', on); };
+glassHit.addEventListener('pointerenter', e => { showTip(GLASS, e); glassHot(true); });
 glassHit.addEventListener('pointermove', moveTip);
-glassHit.addEventListener('pointerleave', () => { tip.classList.remove('on'); stage.classList.remove('glass-hot'); chipGlass.classList.remove('hot'); });
-glassHit.addEventListener('focus', () => { focusTip(GLASS); stage.classList.add('glass-hot'); });
-glassHit.addEventListener('blur', () => { tip.classList.remove('on'); stage.classList.remove('glass-hot'); });
-chipGlass.addEventListener('click', e => { e.stopPropagation(); selectGlass(); });
-chipGlass.addEventListener('pointerenter', () => stage.classList.add('glass-hot'));
-chipGlass.addEventListener('pointerleave', () => stage.classList.remove('glass-hot'));
+glassHit.addEventListener('pointerleave', () => { tip.classList.remove('on'); glassHot(false); });
+glassHit.addEventListener('focus', () => { focusTip(GLASS); glassHot(true); });
+glassHit.addEventListener('blur', () => { tip.classList.remove('on'); glassHot(false); });
+chipGlass.addEventListener('pointerenter', () => glassHot(true));
+chipGlass.addEventListener('pointerleave', () => glassHot(false));
 
 /* Copia exacta de los píxeles del vaso en un canvas encima de la imagen: se ilumina en :hover
    sin moverse ni salir de su sitio. Se crea cuando la imagen ya ha cargado. */
@@ -272,23 +173,25 @@ function buildGlassGlow(){
   stage.insertBefore(c, glassRing);
 }
 
-/* --- Etiqueta flotante (tooltip) --- */
-function showTip(s, e){ tip.textContent = s.n + ' · ' + s.name; tip.classList.add('on'); moveTip(e); }
+/* ---------------------------------------------------------------------
+   3. ETIQUETA FLOTANTE (tooltip)
+   --------------------------------------------------------------------- */
+function showTip(s, e){ tip.textContent = s.n + ' · ' + labelOf(s); tip.classList.add('on'); moveTip(e); }
+function placeTip(x, y){              // nunca se sale de la escena
+  tip.style.transform = 'translate(' + Math.max(4, Math.min(x, stage.clientWidth - tip.offsetWidth - 6)) + 'px,' + Math.min(y, stage.clientHeight - tip.offsetHeight - 6) + 'px)';
+}
 function moveTip(e){                  // la etiqueta sigue al cursor (la porción 3D no)
   const r = stage.getBoundingClientRect();
-  let x = e.clientX - r.left + 16, y = e.clientY - r.top + 18;
-  x = Math.min(x, r.width - tip.offsetWidth - 6);
-  tip.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+  placeTip(e.clientX - r.left + 16, e.clientY - r.top + 18);
 }
 function focusTip(s){                 // con teclado: etiqueta anclada a la figura
-  const r = stage.getBoundingClientRect();
-  tip.textContent = s.n + ' · ' + s.name;
-  tip.style.transform = 'translate(' + (s.c[0] / IW * r.width) + 'px,' + (s.c[1] / IH * r.height) + 'px)';
+  tip.textContent = s.n + ' · ' + labelOf(s);
+  placeTip(s.c[0] / IW * stage.clientWidth, s.c[1] / IH * stage.clientHeight);
   tip.classList.add('on');
 }
 
 /* ---------------------------------------------------------------------
-   5. PORCIÓN 3D: pose fija + sólido hecho de capas (grosor y corteza elevada)
+   4. PORCIÓN 3D: pose fija + sólido hecho de capas (grosor y corteza elevada)
    --------------------------------------------------------------------- */
 function setK(){ stage.style.setProperty('--k', stage.clientWidth / IW); }
 
@@ -399,7 +302,7 @@ function placeFly(s){
 }
 
 /* ---------------------------------------------------------------------
-   6. ESTADO: porción seleccionada · vaso (contacto) · restaurar · navegar
+   5. ESTADO: porción seleccionada · vaso (contacto) · restaurar · navegar
    --------------------------------------------------------------------- */
 let ready = false, active = null, holeIdx = null, lastIdx = null, anim = null;
 
@@ -412,61 +315,52 @@ function hardReset(){
 
 /* Hash de la URL: solo se toca si está vacío o es el de una porción / contacto (no pisa otros anclajes) */
 function setHash(id){
+  if (!ready) return;                                   // antes de arrancar se conserva el enlace directo
   const cur = decodeURIComponent(location.hash.slice(1));
   const mine = cur === GLASS.id || SLICES.some(s => s.id === cur);
   if (id === null && !mine) return;
-  try { history.replaceState(null, '', id ? '#' + id : location.pathname + location.search); } catch (_) {}
+  try { history.replaceState(null, '', id ? '#' + id : location.pathname + location.search); } catch (_) { /* algunos navegadores no lo permiten con file:// */ }
 }
 
 /* Sincroniza dock, título de la pestaña y URL con el estado actual */
 function updateUI(){
-  chips.forEach((c, i) => { const on = i === active; c.classList.toggle('on', on); c.setAttribute('aria-pressed', on); });
-  chipGlass.classList.toggle('on', glassOn); chipGlass.setAttribute('aria-pressed', glassOn);
-  dock.classList.toggle('has-sel', active !== null || glassOn);                  // muestra "Restaurar pizza"
-  const label = active !== null ? SLICES[active].name : (glassOn ? GLASS.name : null);
-  document.title = label ? label + ' · ' + BASE_TITLE : BASE_TITLE;
+  chips.forEach((c, i) => { c.classList.toggle('on', i === active); c.setAttribute('aria-pressed', i === active); hits[i].setAttribute('aria-pressed', i === active); });
+  chipGlass.classList.toggle('on', glassOn);
+  btnRestore.hidden = active === null;
+  setMeta(active !== null ? tx(SLICES[active].name) : glassOn ? t('home.glass') : t('home.title'), t('home.desc'));
   setHash(active !== null ? SLICES[active].id : (glassOn ? GLASS.id : null));
 }
 
-/* ----- Vaso: estado "seleccionado" (anillo pulsante) y salto suave al formulario ----- */
+/* ----- Vaso: anillo pulsante mientras el formulario está abierto ----- */
 function setGlass(on){
   if (on === glassOn) return;
   glassOn = on; stage.classList.toggle('glass-on', on); updateUI();
 }
-function goContact(){
-  const sec = $('contacto');
-  sec.scrollIntoView({ behavior: smooth(), block: 'start' });
-  sec.classList.remove('flash'); void sec.offsetWidth; sec.classList.add('flash');   // resalta la sección
-  setTimeout(() => { if (glassOn) $('contacto-titulo').focus({ preventScroll: true }); }, reduceMotion.matches ? 50 : 800);
-}
-function selectGlass(scroll = true){
-  if (!ready) return;
+function selectGlass(){
   setGlass(true);
-  if (active !== null) restoreSlice();                  // el vaso y las porciones son excluyentes
-  if (scroll) goContact();
+  restore();                                            // el vaso y las porciones son excluyentes
+  openContact();                                        // js/contact.js
 }
+contactDialog.addEventListener('close', () => setGlass(false));
 
 /* ----- Porciones ----- */
 function select(i){
   if (!ready || i === active) return;
-  closeModal(true); setGlass(false);
   if (active !== null || holeIdx !== null) hardReset();
   const s = SLICES[i]; active = holeIdx = lastIdx = i;
   stack.replaceChildren(getStack(s)); placeFly(s);
   s.hole.classList.add('on');
   fly.style.display = 'block';
   anim = fly.animate(frames(s), { duration: reduceMotion.matches ? 1 : CONFIG.FLIGHT_MS, easing: 'cubic-bezier(.35,.7,.2,1)', fill: 'forwards' });
-  fillPanel(s); renderDetalle(i);
   stage.classList.add('open'); tip.classList.remove('on');
-  updateUI();
+  resetTabs(); renderInfo(); updateUI();
 }
 
-function restoreSlice(){
+function restore(){
   if (active === null) return;
-  closeModal(true);
   const a = anim, idx = active; active = null;
   stage.classList.remove('open');
-  renderDetalle(null); updateUI();
+  renderInfo(); updateUI();
   a.onfinish = () => {
     if (anim !== a) return;
     a.cancel(); anim = null; fly.style.display = 'none';
@@ -476,9 +370,6 @@ function restoreSlice(){
   a.reverse();
 }
 
-/* Restaurar TODO: devuelve la porción a la pizza y quita la selección del vaso */
-function restore(){ setGlass(false); restoreSlice(); }
-
 const toggle = i => (i === active ? restore() : select(i));
 function go(delta){                    // siguiente / anterior (circular)
   const n = SLICES.length, cur = active !== null ? active : (lastIdx !== null ? lastIdx : (delta > 0 ? -1 : 0));
@@ -486,289 +377,121 @@ function go(delta){                    // siguiente / anterior (circular)
 }
 
 /* ---------------------------------------------------------------------
-   7. DETALLE DINÁMICO (debajo de la pizza)
+   6. PANEL DE INFORMACIÓN (al lado de la pizza, nunca debajo)
       Sin selección → información general + 2 proyectos destacados.
-      Con porción   → contenido de esa categoría + ficha técnica lateral.
+      Con porción   → pestañas: resumen, proyectos e ingredientes.
    --------------------------------------------------------------------- */
-function buildShot(hue, icon, label){          // placeholder de captura con estética neón
-  const f = el('figure', 'shot'); f.style.setProperty('--h', hue);
-  f.setAttribute('role', 'img'); f.setAttribute('aria-label', 'Captura de ejemplo: ' + label);
-  f.innerHTML = '<div class="shot-bar"><i></i><i></i><i></i></div><svg viewBox="0 0 24 24" aria-hidden="true">' + ICONS[icon] + '</svg><span>CAPTURA 1280×720</span>';
-  return f;
-}
+const general = $('general'), cat = $('cat'), resetTabs = initTabs($('cat-tabs'));
 
-function buildCard(it, hue, idx){
-  const a = el('article', 'card'); a.style.setProperty('--i', idx);
-  a.append(buildShot(hue, it.icon, it.title));
-  const body = el('div', 'card-body');
-  body.append(el('h3', null, it.title), el('p', 'lead-s', it.desc), el('p', null, it.detail));
-  const ul = el('ul', 'tags-l'); ul.setAttribute('aria-label', 'Tecnologías');
-  it.tags.forEach(t => ul.appendChild(el('li', null, t)));
-  const internal = it.page.charAt(0) === '#';
-  const link = el('a', 'btn-neon' + (idx % 2 ? ' orange' : ''), internal ? 'Ir al formulario ▸' : 'Ver proyecto ▸');
-  link.href = it.page; link.setAttribute('aria-label', (internal ? 'Ir al formulario: ' : 'Ver proyecto: ') + it.title);
-  body.append(ul, link); a.appendChild(body);
-  return a;
-}
-
-function buildFicha(title, rows, extra){
-  const a = el('aside', 'ficha'); a.setAttribute('aria-label', title);
-  a.appendChild(el('h3', null, title));
-  const dl = el('dl');
-  rows.forEach(([k, v]) => { const d = el('div'); d.append(el('dt', null, k), el('dd', null, v)); dl.appendChild(d); });
-  a.appendChild(dl);
-  if (extra) a.appendChild(extra);
-  return a;
-}
-
-function actionBtn(text, cls, fn){ const b = el('button', 'btn-neon ' + cls, text); b.type = 'button'; b.addEventListener('click', fn); return b; }
-
-function buildGeneral(){
-  const grid = el('div', 'detalle-grid'), main = el('div', 'detalle-main');
-  const head = el('header', 'sec-head');
-  const h2 = el('h2', null, 'Información general'); h2.id = 'detalle-titulo';
-  head.append(el('p', 'eyebrow', 'Portfolio · visión general'), h2,
-    el('p', 'lead', 'Un portfolio donde cada porción de la pizza holográfica es una categoría de trabajo. Selecciona una porción para ver su contenido aquí abajo, o pulsa el vaso para ir directamente al formulario de contacto.'));
-  main.appendChild(head);
-
-  const stats = el('div', 'stats');
-  [['7', 'Categorías'], ['2', 'Destacados'], ['0', 'Librerías externas']].forEach(([n, t]) => {
-    const s = el('div', 'stat'); s.append(el('b', null, n), el('span', null, t)); stats.appendChild(s);
+/* Proyectos destacados: los dos primeros de js/data.js */
+function fillFeatured(){
+  document.querySelectorAll('[data-featured]').forEach(a => {
+    const p = PROJECTS[a.dataset.featured], shot = p.detail.gallery[0], img = a.querySelector('img'), link = a.querySelector('a');
+    a.style.setProperty('--h', categoryOf(p).hue);
+    if (img.getAttribute('src') !== shot.src) img.src = shot.src;
+    img.alt = tx(shot.caption);
+    a.querySelector('h3').textContent = tx(p.title);
+    a.querySelector('p').textContent = tx(p.summary);
+    link.href = p.page; link.setAttribute('aria-label', t('card.view') + ': ' + tx(p.title));
   });
-  main.appendChild(stats);
-
-  main.appendChild(el('h3', null, 'Proyectos destacados'));
-  const cards = el('div', 'cards');
-  FEATURED.forEach((f, i) => cards.appendChild(buildCard(f, f.hue, i)));
-  main.appendChild(cards);
-
-  const more = el('p', 'more'); const all = el('a', 'btn-neon ghost', 'Ver todos los proyectos ▸'); all.href = 'projectes.html';
-  more.appendChild(all); main.appendChild(more);
-
-  const acts = el('div', 'acts');
-  acts.appendChild(actionBtn('Empezar por 01 · ' + SLICES[0].name + ' ▸', '', () => select(0)));
-  grid.append(main, buildFicha('Ficha del portfolio', GENERAL_FICHA, acts));
-  return grid;
 }
 
-function buildCategoria(s, i){
-  const grid = el('div', 'detalle-grid'), main = el('div', 'detalle-main');
-  const head = el('header', 'sec-head');
-  const h2 = el('h2', null, s.name); h2.id = 'detalle-titulo';
-  head.append(el('p', 'eyebrow', s.n + ' · Categoría'), h2, el('p', 'lead', s.intro));
-  const ul = el('ul', 'highlights'); s.highlights.forEach(t => ul.appendChild(el('li', null, t)));
-  head.appendChild(ul); main.appendChild(head);
-
-  main.appendChild(el('h3', null, 'Proyectos y especialidades'));
-  const cards = el('div', 'cards');
-  s.items.forEach((it, k) => cards.appendChild(buildCard(it, s.hue, k)));
-  main.appendChild(cards);
-
-  const more = el('p', 'more'); const all = el('a', 'btn-neon ghost', 'Ver todos los proyectos ▸'); all.href = 'projectes.html';
-  more.appendChild(all); main.appendChild(more);
-
-  // ficha técnica: datos + tecnologías de la categoría + acciones
-  const techs = [...new Set(s.items.flatMap(it => it.tags))];
-  const wrap = el('div');
-  const tl = el('ul', 'tags-l'); tl.setAttribute('aria-label', 'Tecnologías de la categoría');
-  techs.forEach(t => tl.appendChild(el('li', null, t)));
-  const acts = el('div', 'acts');
-  acts.append(
-    actionBtn('Siguiente categoría ▸', '', () => go(1)),
-    actionBtn('↑ Volver a la pizza', 'ghost', () => stage.scrollIntoView({ behavior: smooth(), block: 'start' })),
-    actionBtn('Contactar ▸', 'orange', () => selectGlass())
-  );
-  wrap.append(tl, acts);
-  grid.append(main, buildFicha('Ficha técnica', s.ficha, wrap));
-  return grid;
+function renderInfo(){
+  general.hidden = active !== null; cat.hidden = active === null;
+  $('info-status').textContent = !ready ? '' : active === null ? t('home.stgeneral') : t('home.stcat', { name: tx(SLICES[active].name) });
+  if (active === null) return;
+  const s = SLICES[active];
+  cat.style.setProperty('--h', s.hue);
+  $('cat-n').textContent = t('cat.of', { n: active + 1 });
+  $('cat-title').textContent = tx(s.name);
+  $('cat-intro').textContent = tx(s.intro);
+  $('cat-points').replaceChildren(...s.points.map(p => el('li', null, tx(p))));
+  $('cat-projects').replaceChildren(...PROJECTS.filter(p => p.category === s.id).map(p => {
+    const a = el('article', 'mini'), link = el('a', 'btn-neon', t(p.page ? 'card.view' : 'card.quick') + ' ▸');
+    link.href = p.page || 'projectes.html?project=' + p.id;
+    link.setAttribute('aria-label', t(p.page ? 'card.view' : 'card.quick') + ': ' + tx(p.title));
+    a.append(icon(p.icon), el('h3', null, tx(p.title)), el('p', null, tx(p.summary)), link);
+    return a;
+  }));
+  $('cat-stack').replaceChildren(tagList(s.stack));
+  $('cat-facts').hidden = active !== SLICES.length - 1;                      // la última porción (sobre mí) añade la ficha personal
+  $('cat-link').href = 'projectes.html?cat=' + s.id;
+  cat.classList.remove('fx'); void cat.offsetWidth; cat.classList.add('fx');   // reinicia la animación de entrada
 }
 
-function renderDetalle(i){
-  detalleBody.replaceChildren(i === null ? buildGeneral() : buildCategoria(SLICES[i], i));
-  detalleBody.classList.remove('fx'); void detalleBody.offsetWidth; detalleBody.classList.add('fx');   // reinicia la animación de entrada
-  detalleStatus.textContent = i === null ? 'Mostrando la información general del portfolio.' : 'Mostrando la categoría ' + SLICES[i].name + '.';
-  $('detalle-portfolio').setAttribute('aria-labelledby', 'detalle-titulo');
-}
-
-/* ---------------------------------------------------------------------
-   8. PANEL LATERAL Y MODAL DE DETALLE RÁPIDO
-   --------------------------------------------------------------------- */
-function fillPanel(s){
-  $('pSub').textContent = s.n + ' · ' + s.name;
-  const box = $('pItems'); box.replaceChildren();
-  s.items.forEach(it => {
-    const d = document.createElement('div'); d.className = 'item';
-    d.innerHTML = '<div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">' + ICONS[it.icon] + '</svg></div>' +
-      '<div><b></b><p></p><button class="btn" type="button">Ver detalles ▸</button></div>';
-    d.querySelector('b').textContent = it.title;
-    d.querySelector('p').textContent = it.desc;
-    const btn = d.querySelector('button');
-    btn.addEventListener('click', e => { e.stopPropagation(); openModal(it, btn); });
-    d.addEventListener('click', e => { e.stopPropagation(); openModal(it, btn); });
-    box.appendChild(d);
+/* Textos que dependen del idioma y no llevan data-i18n */
+function renderTexts(){
+  SLICES.forEach((s, i) => {
+    hits[i].setAttribute('aria-label', s.n + ' · ' + tx(s.name));
+    chips[i].lastChild.textContent = tx(s.name); chips[i].title = s.n + ' · ' + tx(s.name);
   });
-  box.scrollTop = 0;
-}
-
-let lastFocus = null;
-function openModal(it, trigger){
-  lastFocus = trigger || document.activeElement;
-  $('mTitle').textContent = it.title;
-  $('mText').textContent = it.detail;
-  const t = $('mTags'); t.replaceChildren();
-  it.tags.forEach(x => t.appendChild(el('span', null, x)));
-  $('mLink').href = it.page;
-  $('mLink').textContent = it.page.charAt(0) === '#' ? 'Ir al formulario ▸' : 'Abrir proyecto ▸';
-  modal.classList.add('on'); scrim.classList.add('on');
-  setTimeout(() => { if (modal.classList.contains('on')) $('mClose').focus({ preventScroll: true }); }, 180);   // el botón no admite foco hasta que acaba de aparecer
-}
-function closeModal(silent){
-  if (!modal.classList.contains('on')) return;
-  modal.classList.remove('on'); scrim.classList.remove('on');
-  if (!silent && lastFocus && document.contains(lastFocus)) lastFocus.focus({ preventScroll: true });
+  glassHit.setAttribute('aria-label', GLASS.n + ' · ' + t('home.glasslabel'));
+  chipGlass.lastChild.textContent = t('home.glass'); chipGlass.title = GLASS.n + ' · ' + t('home.glass');
+  fillSheet($('facts'), PROFILE.facts); fillSheet($('cat-facts'), PROFILE.facts);
+  fillFeatured(); renderInfo(); updateUI();
 }
 
 /* ---------------------------------------------------------------------
-   9. FORMULARIO DE CONTACTO: validación HTML5 (required + pattern) + feedback en tiempo real
-      La validez la decide el navegador (f.validity); aquí solo se muestra el estado y los mensajes.
+   7. EVENTOS
    --------------------------------------------------------------------- */
-const form = $('contactForm'), fStatus = $('c-status'), fBar = $('c-bar'), fProg = $('c-progress'), fCount = $('c-count');
-const FIELDS = [...form.querySelectorAll('input, select, textarea')];
-const REQUIRED = FIELDS.filter(f => f.required);
-const touched = new Set();
+$('catPrev').addEventListener('click', () => go(-1));
+$('catNext').addEventListener('click', () => go(1));
+$('catBack').addEventListener('click', restore);
+btnRestore.addEventListener('click', restore);
+$('start').addEventListener('click', () => select(0));
+stage.addEventListener('click', restore);               // clic en la mesa o en el hueco → devolver la porción
 
-const MSG = {   // mensajes en español según el tipo de error
-  'c-nombre': { valueMissing: 'Escribe tu nombre.', tooShort: 'Mínimo 2 caracteres.', patternMismatch: 'Solo letras, espacios, guiones y apóstrofes (2–60 caracteres).' },
-  'c-email':  { valueMissing: 'Escribe tu email.', typeMismatch: 'Formato no válido: falta la @ o el dominio.', patternMismatch: 'Debe incluir @ y un dominio con punto (ej. nombre@dominio.com).' },
-  'c-tel':    { patternMismatch: 'Entre 9 y 15 dígitos; puede empezar por + y llevar espacios.' },
-  'c-asunto': { valueMissing: 'Elige un asunto.' },
-  'c-mensaje':{ valueMissing: 'Escribe tu mensaje.', tooShort: f => 'Mínimo 20 caracteres (llevas ' + f.value.length + ').' },
-  'c-priv':   { valueMissing: 'Debes aceptar para poder enviar.' }
-};
-function errorText(f){
-  const v = f.validity, m = MSG[f.id] || {};
-  for (const k of ['valueMissing', 'typeMismatch', 'patternMismatch', 'tooShort', 'tooLong']){
-    if (v[k]){ const t = m[k]; return typeof t === 'function' ? t(f) : (t || f.validationMessage); }
-  }
-  return f.validationMessage;
-}
-/* Pinta el estado de un campo: verde (correcto), rojo (error) o neutro */
-function paint(f, force){
-  const wrap = f.closest('.field'), msg = wrap.querySelector('.msg');
-  const empty = f.type === 'checkbox' ? !f.checked : f.value === '';
-  const show = force || touched.has(f) || !empty;          // mientras escribe; los vacíos solo tras salir del campo o enviar
-  wrap.classList.remove('ok', 'bad'); f.removeAttribute('aria-invalid'); msg.textContent = '';
-  if (!show) return;
-  if (f.validity.valid){
-    if (empty) return;                                     // opcional y vacío: neutro
-    wrap.classList.add('ok'); msg.textContent = '✓ Correcto';
-  } else {
-    wrap.classList.add('bad'); msg.textContent = errorText(f); f.setAttribute('aria-invalid', 'true');
-  }
-}
-function updateProgress(){
-  const ok = REQUIRED.filter(f => f.validity.valid).length;
-  fBar.style.width = ok / REQUIRED.length * 100 + '%';
-  fProg.textContent = ok + ' / ' + REQUIRED.length + ' campos correctos';
-  fCount.textContent = $('c-mensaje').value.length + ' / 600';
-}
-FIELDS.forEach(f => {
-  f.addEventListener('input', () => { paint(f); updateProgress(); });
-  f.addEventListener('change', () => { touched.add(f); paint(f); updateProgress(); });
-  f.addEventListener('blur', () => { touched.add(f); paint(f); });
+/* «Contacto» del menú: en la home abre el diálogo sin recargar */
+document.querySelectorAll('a[href$="#contact"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); selectGlass(); }));
+
+/* Teclado: 0 = contacto · 1-7 eligen · ← → navegan · Esc devuelve la porción.
+   Se puede desactivar con el botón ⌨ (WCAG 2.1.4) y se ignora al escribir o con un diálogo abierto. */
+let keysOn = true;
+try { keysOn = localStorage.getItem('keys') !== 'off'; } catch (_) { /* sin almacenamiento: activados */ }
+btnKeys.setAttribute('aria-pressed', keysOn);
+btnKeys.addEventListener('click', () => {
+  keysOn = !keysOn; btnKeys.setAttribute('aria-pressed', keysOn);
+  try { localStorage.setItem('keys', keysOn ? 'on' : 'off'); } catch (_) { /* sin almacenamiento */ }
 });
-
-/* Envío con campos inválidos: el navegador dispara "invalid" en cada uno. Se suprime su burbuja nativa,
-   se muestran los mensajes en línea y se enfoca el primero. */
-let focusedInvalid = false;
-$('c-send').addEventListener('click', () => { focusedInvalid = false; fStatus.textContent = ''; fStatus.className = 'form-status'; });
-form.addEventListener('invalid', e => {
-  e.preventDefault(); touched.add(e.target); paint(e.target, true);
-  if (!focusedInvalid){ focusedInvalid = true; e.target.focus(); }
-  updateProgress();
-}, true);
-form.addEventListener('submit', e => {
-  e.preventDefault();                                       // simulación: no hay servidor
-  const nombre = $('c-nombre').value.trim().split(/\s+/)[0];
-  form.reset(); touched.clear(); FIELDS.forEach(f => paint(f)); updateProgress();
-  fStatus.className = 'form-status ok';
-  fStatus.textContent = '✓ Mensaje enviado (simulación). ¡Gracias, ' + nombre + '! Te responderé en menos de 48 horas.';
-  setGlass(false);
-});
-form.addEventListener('reset', () => setTimeout(() => { touched.clear(); FIELDS.forEach(f => paint(f)); updateProgress(); }));
-
-/* ---------------------------------------------------------------------
-   10. EVENTOS
-   --------------------------------------------------------------------- */
-$('mClose').addEventListener('click', e => { e.stopPropagation(); closeModal(); });
-$('mLink').addEventListener('click', () => closeModal(true));
-scrim.addEventListener('click', () => closeModal());
-$('pBack').addEventListener('click', e => { e.stopPropagation(); restore(); });
-$('pMore').addEventListener('click', e => { e.stopPropagation(); $('detalle-portfolio').scrollIntoView({ behavior: smooth(), block: 'start' }); });
-$('pPrev').addEventListener('click', e => { e.stopPropagation(); go(-1); });
-$('pNext').addEventListener('click', e => { e.stopPropagation(); go(1); });
-btnRestore.addEventListener('click', e => { e.stopPropagation(); restore(); });
-
-/* Clic fuera del menú (o en el hueco / la mesa) → restaurar */
-stage.addEventListener('click', e => {
-  if (e.target.closest('.panel')) return;
-  restore();
-});
-
-/* Teclado: 0 = contacto · 1-7 eligen · ← → navegan · Esc cierra el detalle o restaura.
-   Se ignora mientras se escribe en el formulario. */
 document.addEventListener('keydown', e => {
-  if (e.altKey || e.ctrlKey || e.metaKey) return;
-  if (e.target.closest && e.target.closest('input, textarea, select, [contenteditable="true"]')) return;
-  const modalOn = modal.classList.contains('on');
-  if (e.key === 'Escape'){ modalOn ? closeModal() : restore(); return; }
-  if (modalOn){                                   // el foco no sale del modal
-    if (e.key === 'Tab'){
-      const f = [$('mLink'), $('mClose')], i = f.indexOf(document.activeElement);
-      e.preventDefault(); f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
-    }
-    return;
-  }
-  if (e.key === '0'){ selectGlass(); return; }
+  if (e.altKey || e.ctrlKey || e.metaKey || document.querySelector('dialog[open]')) return;
+  if (e.key === 'Escape'){ restore(); return; }
+  if (!keysOn) return;
   const num = parseInt(e.key, 10);
-  if (num >= 1 && num <= SLICES.length){ select(num - 1); }
+  if (e.key === '0'){ e.preventDefault(); selectGlass(); }
+  else if (num >= 1 && num <= SLICES.length) select(num - 1);
   else if (e.key === 'ArrowRight'){ e.preventDefault(); go(1); }
   else if (e.key === 'ArrowLeft'){ e.preventDefault(); go(-1); }
 });
 
-/* Enlaces directos: #proyectos-3d abre esa porción · #contacto activa el vaso */
-const idFromHash = () => decodeURIComponent(location.hash.slice(1));
-window.addEventListener('hashchange', () => {
-  const id = idFromHash();
-  if (id === GLASS.id){ setGlass(true); restoreSlice(); return; }    // el navegador ya hace el scroll al ancla
-  const i = SLICES.findIndex(s => s.id === id);
-  if (i >= 0) select(i); else if (id === '') restore();
-});
+/* Enlaces directos: #networks abre esa porción · #contact abre el formulario */
+function openFromHash(){
+  const id = decodeURIComponent(location.hash.slice(1)), i = SLICES.findIndex(s => s.id === id);
+  if (id === GLASS.id) selectGlass();
+  else if (i >= 0){ if (contactDialog.open) contactDialog.close(); select(i); }
+  else if (id === '') restore();
+}
+window.addEventListener('hashchange', openFromHash);
 
-/* Reajuste al cambiar el tamaño de la ventana */
-window.addEventListener('resize', () => {
+/* Reajuste al cambiar el tamaño de la escena */
+new ResizeObserver(() => {
   setK();
-  if (anim && holeIdx !== null){ try { anim.effect.setKeyframes(frames(SLICES[holeIdx])); } catch (_) {} }
-});
+  if (anim && holeIdx !== null){ try { anim.effect.setKeyframes(frames(SLICES[holeIdx])); } catch (_) { /* animación ya terminada */ } }
+}).observe(stage);
+document.addEventListener('langchange', renderTexts);
 
 /* ---------------------------------------------------------------------
-   11. ARRANQUE
+   8. ARRANQUE
    --------------------------------------------------------------------- */
-renderDetalle(null);            // estado inicial: información general + 2 destacados
-updateProgress();
-
+renderTexts();
 function boot(){
   if (ready) return;
-  ready = true; setK(); buildGlassGlow(); loader.classList.add('off');
-  const id = idFromHash();
-  if (id === GLASS.id) setGlass(true);
-  else { const i = SLICES.findIndex(s => s.id === id); if (i >= 0) setTimeout(() => select(i), 500); }
+  ready = true; setK(); addPlatePattern(); buildGlassGlow(); loader.classList.add('off');
+  openFromHash();
 }
-bg.addEventListener('error', () => {
-  loader.classList.add('off');
-  err.innerHTML = 'No se pudo cargar <code>' + CONFIG.IMG_FULL + '</code>.<br>Coloca la imagen en la misma carpeta que <code>index.html</code><br>o corrige la ruta en <code>CONFIG</code> al inicio de <code>script.js</code>.';
-  err.classList.add('on');
-});
+function fail(){ loader.classList.add('off'); $('err').hidden = false; }
 bg.addEventListener('load', boot, { once: true });
-bg.src = CONFIG.IMG_FULL;
-if (bg.complete && bg.naturalWidth) boot();
+bg.addEventListener('error', fail);
+if (bg.complete) (bg.naturalWidth ? boot : fail)();
+
+})();

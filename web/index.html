@@ -1,216 +1,252 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Portfolio · Pizza Holográfica</title>
-<meta name="description" content="Portfolio interactivo con una pizza holográfica: cada porción es una categoría de proyectos.">
-<link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio · Holographic Pizza</title>
+  <meta name="description" content="Interactive portfolio with a holographic pizza: every slice is an area of work.">
+  <meta name="author" content="Gabriel Ponzi, Adam Bouaichi">
+  <meta name="theme-color" content="#02050b">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Portfolio · Holographic Pizza">
+  <meta property="og:description" content="Interactive portfolio with a holographic pizza: every slice is an area of work.">
+  <meta property="og:image" content="img/projects/p1-slice.webp">
+  <meta property="og:locale" content="en">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="img/pizza-completa-1000.webp" as="image" type="image/webp" media="(max-width:42em),(max-height:33em)" fetchpriority="high">
+  <link rel="preload" href="img/pizza-completa.webp" as="image" type="image/webp" media="(min-width:42.01em) and (min-height:33.01em)" fetchpriority="high">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Scripts clásicos con defer: funcionan también al abrir el archivo con file:// -->
+  <script src="js/data.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/contact.js" defer></script>
+  <script src="js/pizza.js" defer></script>
 </head>
 <body>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 
-<a class="skip" href="#detalle-portfolio">Saltar al contenido</a>
-
-<!-- ================= CABECERA ================= -->
+<!-- ================= CABECERA (igual en todas las páginas) ================= -->
 <header class="site-header">
-  <a class="logo" href="index.html" aria-label="Pizza Holográfica · inicio">
-    <!-- Logo holográfico: porción con corteza y pepperonis -->
+  <a class="logo" href="index.html" aria-label="Pizza·Holo, home" data-i18n-attr="aria-label:logo.label">
     <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
-      <path d="M5 15C17 4 31 4 43 15L24 44Z"/>
-      <path d="M5 15C17 8 31 8 43 15" stroke-opacity=".6"/>
+      <path d="M5 15C17 4 31 4 43 15L24 44Z"/><path d="M5 15C17 8 31 8 43 15" stroke-opacity=".6"/>
       <circle cx="19" cy="20" r="3"/><circle cx="29" cy="21" r="2.4"/><circle cx="24" cy="30" r="2.6"/>
     </svg>
     <span>PIZZA<b>·</b>HOLO</span>
   </a>
-  <nav aria-label="Principal">
+  <nav aria-label="Main" data-i18n-attr="aria-label:nav.main">
     <ul>
-      <li><a href="index.html" aria-current="page">Inicio</a></li>
-      <li><a href="projectes.html">Proyectos</a></li>
-      <li><a href="projecte1.html">Proyecto 1</a></li>
-      <li><a href="projecte2.html">Proyecto 2</a></li>
-      <li><a href="#contacto">Contacto</a></li>
+      <li><a href="index.html" aria-current="page" data-i18n="nav.home">Home</a></li>
+      <li><a href="projectes.html" data-i18n="nav.projects">Projects</a></li>
+      <li><a href="projecte1.html" data-i18n="nav.p1">Project 1</a></li>
+      <li><a href="projecte2.html" data-i18n="nav.p2">Project 2</a></li>
+      <li><a href="index.html#contact" data-i18n="nav.contact">Contact</a></li>
     </ul>
   </nav>
+  <fieldset class="lang">
+    <legend class="sr-only" data-i18n="lang.label">Language</legend>
+    <button type="button" lang="en" aria-label="EN, English" aria-pressed="true">EN</button>
+    <button type="button" lang="es" aria-label="ES, español" aria-pressed="false">ES</button>
+    <button type="button" lang="ca" aria-label="CA, català" aria-pressed="false">CA</button>
+  </fieldset>
 </header>
 
-<main>
+<main id="main" class="home">
 
-  <!-- ================= ESCENARIO DE LA PIZZA (ancho 100 %, proporción 4:3) ================= -->
-  <section class="stage" id="stage" aria-label="Pizza holográfica interactiva">
-    <h1 class="sr-only">Portfolio · Pizza Holográfica</h1>
+  <!-- ================= ESCENA DE LA PIZZA (4:3, dimensionada por el alto libre) =================
+       FUNCIONALIDAD 1 (js/pizza.js): porciones interactivas, vuelo en 3D y hueco en la mesa -->
+  <section class="stage-area" aria-label="Interactive holographic pizza" data-i18n-attr="aria-label:home.stage">
+    <header class="stage-head">
+      <h1 data-profile="name">Gabriel Ponzi &amp; Adam Bouaichi</h1>
+      <p data-i18n="home.hint">Pick a slice · the glass opens contact</p>
+    </header>
 
-    <!-- Escena base: la ruta de la imagen se define en CONFIG (script.js) -->
-    <img class="bg" id="bg" alt="Pizza holográfica de siete porciones junto a un vaso holográfico con pajita" draggable="false">
-
-    <!-- Huecos que dejan las porciones al salir -->
-    <svg class="layer" id="holes" viewBox="0 0 1000 750" aria-hidden="true"></svg>
-
-    <!-- Porción 3D flotante -->
-    <div class="scene3d" aria-hidden="true">
-      <div class="shadow3d"></div>
-      <div class="fly" id="fly"><div class="bob"><div id="stack"></div></div></div>
+    <!-- Capas de la escena: imagen, huecos, porción 3D, aura, vaso y zonas clicables -->
+    <div class="stage" id="stage">
+      <picture>
+        <source media="(max-width:42em),(max-height:33em)" srcset="img/pizza-completa-1000.webp" type="image/webp">
+        <source srcset="img/pizza-completa.webp" type="image/webp">
+        <img class="bg" id="bg" src="img/pizza-completa.png" width="1448" height="1086" fetchpriority="high" draggable="false"
+             alt="Holographic pizza with seven slices next to a holographic glass with a straw" data-i18n-attr="alt:home.bgalt">
+      </picture>
+      <svg class="layer" id="holes" viewBox="0 0 1000 750" aria-hidden="true"></svg>
+      <div class="scene3d" aria-hidden="true">
+        <div class="shadow3d"></div>
+        <div class="fly" id="fly"><div class="bob"><div id="stack"></div></div></div>
+      </div>
+      <div class="aura" aria-hidden="true"><div class="glow"></div><div class="beam"></div><div class="ring"></div><div class="ring r2"></div></div>
+      <div class="glass-ring" aria-hidden="true"><i></i><i></i><i></i></div>
+      <svg class="layer" id="hits" viewBox="0 0 1000 750" role="group" aria-label="Pizza slices and glass" data-i18n-attr="aria-label:home.zones"></svg>
+      <span class="tip" id="tip" aria-hidden="true"></span>
+      <p class="loader" id="loader"><span data-i18n="home.loading">Loading scene</span><i></i></p>
+      <p class="err" id="err" role="alert" data-i18n="home.imgerror" hidden>The pizza image could not be loaded. Check the web/img folder.</p>
     </div>
 
-    <div class="aura" aria-hidden="true"><div class="glow"></div><div class="beam"></div><div class="ring"></div><div class="ring r2"></div></div>
-
-    <!-- Vaso: resplandor al pasar el ratón (canvas creado en script.js) y anillo de "seleccionado" -->
-    <div class="glass-ring" aria-hidden="true"><i></i><i></i><i></i></div>
-
-    <!-- Zonas clicables: 7 porciones + vaso (contacto) -->
-    <svg class="layer" id="hits" viewBox="0 0 1000 750"></svg>
-
-    <!-- Panel lateral de ingredientes -->
-    <aside class="panel" id="panel" aria-live="polite" aria-label="Resumen de la sección">
-      <h2>INGREDIENTES</h2>
-      <div class="p-sub">
-        <button class="nav-btn" id="pPrev" type="button" aria-label="Sección anterior">‹</button>
-        <div class="sub" id="pSub"></div>
-        <button class="nav-btn" id="pNext" type="button" aria-label="Sección siguiente">›</button>
-      </div>
-      <div class="items" id="pItems"></div>
-      <div class="p-actions">
-        <button class="btn" id="pMore" type="button">↓ Ver detalle</button>
-        <button class="btn orange" id="pBack" type="button">↺ Devolver</button>
-      </div>
-    </aside>
-
-    <div class="tip" id="tip" role="tooltip"></div>
-    <div class="hint">// Selecciona una porción · el vaso lleva a contacto</div>
-
-    <div class="loader" id="loader"><span>Cargando escena</span><i></i></div>
-    <div class="err" id="err" role="alert"></div>
+    <!-- Dock: los botones 00-07 se crean en js/pizza.js -->
+    <nav class="dock" id="dock" aria-label="Quick navigation" data-i18n-attr="aria-label:home.dock">
+      <button class="chip restore" id="btnRestore" type="button" aria-label="Return the slice" title="Return the slice" data-i18n-attr="aria-label:home.restore;title:home.restore" hidden>↺</button>
+      <button class="chip keys" id="btnKeys" type="button" aria-pressed="true" aria-label="Keyboard shortcuts 0–7 and arrows" title="Keyboard shortcuts 0–7 and arrows" data-i18n-attr="aria-label:home.keys;title:home.keys">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg>
+      </button>
+    </nav>
   </section>
 
-  <!-- ================= DETALLE DINÁMICO (se rellena desde script.js) ================= -->
-  <section id="detalle-portfolio" aria-labelledby="detalle-titulo">
-    <p class="sr-only" id="detalle-status" role="status"></p>
-    <div class="wrap" id="detalle-body"></div>
-  </section>
+  <!-- ================= PANEL DE INFORMACIÓN (al lado de la pizza, nunca debajo del pliegue) ================= -->
+  <section class="panel info" aria-label="General information" data-i18n-attr="aria-label:home.general">
+    <p class="sr-only" id="info-status" role="status"></p>
 
-  <!-- ================= CONTACTO ================= -->
-  <section id="contacto" aria-labelledby="contacto-titulo">
-    <div class="wrap">
-      <header class="sec-head">
-        <p class="eyebrow">00 · Comms</p>
-        <h2 id="contacto-titulo" tabindex="-1">Contacto</h2>
-        <p class="lead">¿Tienes un proyecto en mente? Cuéntamelo y te respondo en menos de 48 horas.</p>
+    <!-- Sin porción seleccionada: información general + 2 proyectos destacados -->
+    <article class="general" id="general">
+      <header>
+        <p class="eyebrow" data-i18n="home.general">General information</p>
+        <h2 data-i18n="home.welcome">Welcome</h2>
+        <p class="lead" data-profile="intro">A portfolio where every slice of the holographic pizza is an area of work.</p>
       </header>
+      <h2 class="sub" data-i18n="home.featured">Featured projects</h2>
+      <article class="featured" data-featured="0">
+        <img src="img/projects/p1-slice.webp" alt="A slice lifted off the pizza" width="1280" height="720" loading="lazy">
+        <h3>Holographic Pizza</h3>
+        <p>This portfolio: a 3D pizza where every slice opens an area of work.</p>
+        <a class="btn-neon" href="projecte1.html" data-i18n="card.view">View project</a>
+      </article>
+      <article class="featured" data-featured="1">
+        <img src="img/projects/p2-dashboard.svg" alt="Mock-up of the panel (sample data)" width="1280" height="720" loading="lazy">
+        <h3>Real-time IoT Panel</h3>
+        <p>An ESP32 sends temperature and humidity to a live web panel.</p>
+        <a class="btn-neon orange" href="projecte2.html" data-i18n="card.view">View project</a>
+      </article>
+      <footer class="acts">
+        <a class="btn-neon ghost" href="projectes.html" data-i18n="home.all">All projects</a>
+        <button class="btn-neon ghost" id="start" type="button" data-i18n="home.start">Start with slice 1</button>
+      </footer>
+    </article>
 
-      <div class="contact-grid">
-        <!-- Validación HTML5 (required + pattern) + feedback en tiempo real desde script.js -->
-        <form id="contactForm" action="#" method="post" autocomplete="on">
-          <div class="field">
-            <label for="c-nombre">Nombre <abbr title="obligatorio">*</abbr></label>
-            <input id="c-nombre" name="nombre" type="text" required minlength="2" maxlength="60"
-                   pattern="[A-Za-zÀ-ÖØ-öø-ÿ' \-]{2,60}" autocomplete="name" placeholder="Tu nombre y apellidos"
-                   aria-describedby="c-nombre-msg">
-            <p class="msg" id="c-nombre-msg"></p>
-          </div>
-
-          <div class="field">
-            <label for="c-email">Email <abbr title="obligatorio">*</abbr></label>
-            <!-- pattern estricto: exige @ y un dominio con punto (ej. nombre@dominio.com) -->
-            <input id="c-email" name="email" type="email" required maxlength="80"
-                   pattern="[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}" autocomplete="email" inputmode="email"
-                   placeholder="nombre@dominio.com" aria-describedby="c-email-msg">
-            <p class="msg" id="c-email-msg"></p>
-          </div>
-
-          <div class="row2">
-            <div class="field">
-              <label for="c-tel">Teléfono <small>(opcional)</small></label>
-              <input id="c-tel" name="telefono" type="tel" pattern="\+?[0-9][0-9 ]{7,13}[0-9]" maxlength="18"
-                     autocomplete="tel" inputmode="tel" placeholder="+34 600 123 456" aria-describedby="c-tel-msg">
-              <p class="msg" id="c-tel-msg"></p>
-            </div>
-            <div class="field">
-              <label for="c-asunto">Asunto <abbr title="obligatorio">*</abbr></label>
-              <select id="c-asunto" name="asunto" required aria-describedby="c-asunto-msg">
-                <option value="">Elige un asunto…</option>
-                <option>Propuesta de proyecto</option>
-                <option>Colaboración</option>
-                <option>Oferta de trabajo</option>
-                <option>Duda o consulta</option>
-              </select>
-              <p class="msg" id="c-asunto-msg"></p>
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="c-mensaje">Mensaje <abbr title="obligatorio">*</abbr></label>
-            <textarea id="c-mensaje" name="mensaje" rows="6" required minlength="20" maxlength="600"
-                      placeholder="Cuéntame qué necesitas (mínimo 20 caracteres)" aria-describedby="c-mensaje-msg"></textarea>
-            <p class="msg" id="c-mensaje-msg"></p>
-            <p class="count" id="c-count" aria-hidden="true">0 / 600</p>
-          </div>
-
-          <div class="field check">
-            <label class="chk"><input id="c-priv" name="privacidad" type="checkbox" required aria-describedby="c-priv-msg">
-              <span>Acepto que se usen estos datos para responder a mi mensaje. <abbr title="obligatorio">*</abbr></span></label>
-            <p class="msg" id="c-priv-msg"></p>
-          </div>
-
-          <div class="form-foot">
-            <button class="btn-neon" id="c-send" type="submit">Enviar mensaje ▸</button>
-            <div class="progress" aria-hidden="true"><i id="c-bar"></i></div>
-            <span class="progress-txt" id="c-progress">0 / 5 campos correctos</span>
-          </div>
-          <p class="form-status" id="c-status" role="status"></p>
-        </form>
-
-        <aside class="ficha" aria-label="Datos de contacto">
-          <h3>Canal directo</h3>
-          <dl>
-            <div><dt>Respuesta</dt><dd>&lt; 48 horas</dd></div>
-            <div><dt>Modalidad</dt><dd>Remoto / híbrido</dd></div>
-            <div><dt>Idiomas</dt><dd>Castellano · Inglés</dd></div>
-            <div><dt>Disponibilidad</dt><dd>Proyectos y colaboraciones</dd></div>
-          </dl>
-          <p class="note">Todos los campos marcados con * son obligatorios. El formulario es una simulación: no se envía ningún dato.</p>
-        </aside>
+    <!-- Con una porción seleccionada: js/pizza.js rellena esta ficha con la categoría -->
+    <article class="cat" id="cat" hidden>
+      <header class="cat-head">
+        <button class="nav-btn" id="catPrev" type="button" aria-label="Previous slice" data-i18n-attr="aria-label:cat.prev">‹</button>
+        <hgroup>
+          <p class="eyebrow" id="cat-n">Slice 1 of 7</p>
+          <h2 id="cat-title">Web Development</h2>
+        </hgroup>
+        <button class="nav-btn" id="catNext" type="button" aria-label="Next slice" data-i18n-attr="aria-label:cat.next">›</button>
+      </header>
+      <div class="tabs" id="cat-tabs">
+        <div class="tablist" role="tablist" aria-label="Slice content" data-i18n-attr="aria-label:cat.tabs">
+          <button type="button" role="tab" id="t-over" aria-controls="p-over" aria-selected="true" data-i18n="cat.overview">Overview</button>
+          <button type="button" role="tab" id="t-proj" aria-controls="p-proj" aria-selected="false" data-i18n="cat.projects">Projects</button>
+          <button type="button" role="tab" id="t-stack" aria-controls="p-stack" aria-selected="false" data-i18n="cat.stack">Ingredients</button>
+        </div>
+        <div class="tabpanel" role="tabpanel" id="p-over" aria-labelledby="t-over" tabindex="0">
+          <p class="lead" id="cat-intro"></p>
+          <ul class="points" id="cat-points"></ul>
+        </div>
+        <div class="tabpanel" role="tabpanel" id="p-proj" aria-labelledby="t-proj" hidden><div id="cat-projects"></div></div>
+        <div class="tabpanel" role="tabpanel" id="p-stack" aria-labelledby="t-stack" tabindex="0" hidden>
+          <p data-i18n="cat.stackintro">What this slice is made of:</p>
+          <div id="cat-stack"></div>
+          <dl class="sheet" id="cat-facts" hidden></dl>
+        </div>
       </div>
-    </div>
+      <footer class="acts">
+        <a class="btn-neon ghost" id="cat-link" href="projectes.html" data-i18n="cat.filter">See in the list</a>
+        <button class="btn-neon orange" id="catBack" type="button" data-i18n="cat.return">Return slice</button>
+      </footer>
+    </article>
   </section>
+
+  <!-- ================= PERFIL (datos de js/data.js) ================= -->
+  <aside class="panel profile" aria-labelledby="profile-title">
+    <h2 id="profile-title" data-i18n="home.profile">Profile</h2>
+    <p data-profile="role">ASIX students · systems, networks and web</p>
+    <dl class="sheet" id="facts">
+      <dt>Studies</dt><dd>CFGS ASIX</dd>
+      <dt>School</dt><dd>ITB Barcelona</dd>
+      <dt>Year</dt><dd>2026/27</dd>
+      <dt>Team</dt><dd>Group 3</dd>
+    </dl>
+  </aside>
 </main>
 
-<!-- ================= PIE ================= -->
+<!-- ================= PIE (igual en todas las páginas; los datos salen de js/data.js) ================= -->
 <footer class="site-footer">
-  <div class="wrap foot-grid">
-    <div>
-      <p class="foot-brand">PIZZA<b>·</b>HOLO</p>
-      <p>Portfolio interactivo · Práctica TA05</p>
-    </div>
-    <nav aria-label="Pie de página">
-      <ul>
-        <li><a href="index.html">Inicio</a></li>
-        <li><a href="projectes.html">Proyectos</a></li>
-        <li><a href="projecte1.html">Proyecto 1</a></li>
-        <li><a href="projecte2.html">Proyecto 2</a></li>
-        <li><a href="#contacto">Contacto</a></li>
-      </ul>
-    </nav>
-    <p class="legal">© 2026 Pizza Holográfica. HTML5 · CSS3 · JavaScript sin librerías.</p>
-  </div>
+  <p>© 2026 <span data-profile="name">Gabriel Ponzi &amp; Adam Bouaichi</span><span class="course"> · <span data-i18n="footer.course">TA05 · ITB</span></span></p>
+  <nav aria-label="Links" data-i18n-attr="aria-label:footer.links">
+    <ul id="social">
+      <li><a href="https://github.com/ITB2627-PonziGabriel/ta05-g3-PonziGabriel-AdamBouaichi-3">Repository</a></li>
+      <li><a href="https://www.itb.cat/">ITB</a></li>
+    </ul>
+  </nav>
 </footer>
+<noscript><p class="noscript">This portfolio needs JavaScript turned on.</p></noscript>
 
-<!-- ================= DOCK FLOTANTE (position: fixed) ================= -->
-<nav class="dock" id="dock" aria-label="Navegación rápida del portfolio">
-  <button class="chip restore" id="btnRestore" type="button">↺ Restaurar pizza</button>
-</nav>
-
-<!-- ================= DETALLE RÁPIDO (modal) ================= -->
-<div class="scrim" id="scrim"></div>
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
-  <h3 id="mTitle"></h3>
-  <div class="tags" id="mTags"></div>
-  <p id="mText"></p>
-  <div class="row">
-    <a class="btn orange" id="mLink" href="#">Abrir proyecto ▸</a>
-    <button class="btn" id="mClose" type="button">Cerrar</button>
-  </div>
-</div>
-
-<noscript><p style="color:#8fe9ff;text-align:center">Este portfolio necesita JavaScript activado.</p></noscript>
-<script src="script.js"></script>
+<!-- ================= CONTACTO (<dialog>): lo abren el vaso, la tecla 0 y el menú =================
+     FUNCIONALIDAD 2 (js/contact.js): validación del formulario mientras se escribe -->
+<dialog class="modal contact" id="contact" aria-labelledby="contact-title">
+  <!-- Reglas en el HTML (required, minlength, pattern); los avisos en directo están en js/contact.js -->
+  <form id="contactForm" action="#" method="post" autocomplete="on">
+    <header>
+      <h2 id="contact-title" data-i18n="c.title">Contact</h2>
+      <button class="nav-btn" id="c-close" type="button" aria-label="Close contact" data-i18n-attr="aria-label:c.close">✕</button>
+      <p data-i18n="c.lead">Tell me what you need. Fields with * are required.</p>
+    </header>
+    <div class="fields">
+        <p class="field">
+          <label for="c-name"><span data-i18n="c.name">Name</span> <abbr title="required" data-i18n-attr="title:c.required">*</abbr></label>
+          <!-- Empieza por letra; después letras, espacios, apóstrofos, guiones o punto volado -->
+          <input id="c-name" name="name" type="text" required minlength="2" maxlength="60" autocomplete="name"
+                 pattern="[A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ'’· \-]{1,59}"
+                 placeholder="Your full name" data-i18n-attr="placeholder:c.phname" aria-describedby="c-name-msg">
+          <span class="msg" id="c-name-msg"></span>
+        </p>
+        <p class="field">
+          <label for="c-email"><span data-i18n="c.email">Email</span> <abbr title="required" data-i18n-attr="title:c.required">*</abbr></label>
+          <!-- usuario + @ + dominio con al menos un punto: name@domain.com -->
+          <input id="c-email" name="email" type="email" required maxlength="80" autocomplete="email"
+                 pattern="[A-Za-z0-9._%+\-]+@([A-Za-z0-9\-]+\.)+[A-Za-z]{2,}"
+                 placeholder="name@domain.com" aria-describedby="c-email-msg">
+          <span class="msg" id="c-email-msg"></span>
+        </p>
+        <p class="field">
+          <label for="c-phone"><span data-i18n="c.phone">Phone</span> <small data-i18n="c.optional">(optional)</small></label>
+          <!-- prefijo opcional (+34) y de 9 a 12 dígitos, con espacios sueltos si se quiere -->
+          <input id="c-phone" name="phone" type="tel" maxlength="20" autocomplete="tel"
+                 pattern="(\+[0-9]{1,3} ?)?([0-9] ?){8,11}[0-9]"
+                 placeholder="+34 600 123 456" aria-describedby="c-phone-msg">
+          <span class="msg" id="c-phone-msg"></span>
+        </p>
+        <p class="field">
+          <label for="c-subject"><span data-i18n="c.subject">Subject</span> <abbr title="required" data-i18n-attr="title:c.required">*</abbr></label>
+          <select id="c-subject" name="subject" required aria-describedby="c-subject-msg">
+            <option value="" data-i18n="c.s0">Choose a subject…</option>
+            <option value="project" data-i18n="c.s1">Project proposal</option>
+            <option value="team" data-i18n="c.s2">Teamwork</option>
+            <option value="placement" data-i18n="c.s3">Work placement</option>
+            <option value="question" data-i18n="c.s4">Question</option>
+          </select>
+          <span class="msg" id="c-subject-msg"></span>
+        </p>
+        <p class="field wide">
+          <label for="c-message"><span data-i18n="c.message">Message</span> <abbr title="required" data-i18n-attr="title:c.required">*</abbr></label>
+          <textarea id="c-message" name="message" rows="3" required minlength="20" maxlength="600"
+                    placeholder="At least 20 characters" data-i18n-attr="placeholder:c.phmessage" aria-describedby="c-message-msg"></textarea>
+          <span class="msg" id="c-message-msg"></span>
+          <span class="count" id="c-count" aria-hidden="true">0 / 600</span>
+        </p>
+        <p class="field wide check">
+          <label for="c-privacy"><input id="c-privacy" name="privacy" type="checkbox" required aria-describedby="c-privacy-msg">
+            <span><span data-i18n="c.privacy">I agree to the use of this data to answer my message.</span> <abbr title="required" data-i18n-attr="title:c.required">*</abbr></span></label>
+          <span class="msg" id="c-privacy-msg"></span>
+        </p>
+    </div>
+    <footer>
+      <button class="btn-neon" id="c-send" type="submit" data-i18n="c.send">Send message</button>
+      <p class="progress-txt"><span id="c-progress">0 / 5 required fields</span><span class="progress" aria-hidden="true"><i id="c-bar"></i></span></p>
+      <p class="note" data-i18n="c.note">Demo form: no data is sent.</p>
+      <p class="form-status" id="c-status" role="status"></p>
+    </footer>
+  </form>
+</dialog>
 </body>
 </html>
