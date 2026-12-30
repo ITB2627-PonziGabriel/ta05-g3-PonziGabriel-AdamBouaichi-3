@@ -102,7 +102,7 @@ Los dos tenéis que poder contestarlas todas.
 | ¿Escondéis contenido con `overflow: hidden`? | No. Si algo no cupiera, saldría el scroll normal del navegador. |
 | ¿Por qué `defer` y no módulos? | Los módulos no funcionan al abrir el archivo con doble clic. Con `defer`, los scripts esperan al HTML y se ejecutan en orden. |
 | ¿Por qué el contacto es un `dialog`? | El navegador ya bloquea el fondo y lo cierra con Escape, y no añade altura a la página. |
-| ¿Qué pasa sin JavaScript? | Se leen los textos en inglés y sale un aviso. La pizza, el listado y el contacto lo necesitan. |
+| ¿Qué pasa sin JavaScript? | Se ven la pizza y los textos en inglés, con un aviso en el pie. Para elegir porciones, ver el listado o abrir el contacto hace falta activarlo. |
 | ¿Son reales los proyectos? | El primero es esta web, con resultados medidos. Los demás son prácticas de laboratorio con un objetivo que hay que comprobar, y así están marcados. |
 | ¿Habéis usado IA? | Las imágenes de la pizza están generadas con ChatGPT. El rediseño, parte del código y la documentación se hicieron con ayuda de Claude. Lo indica el README. |
 

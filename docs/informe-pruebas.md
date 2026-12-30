@@ -10,12 +10,14 @@ Qué se ha comprobado en la web, cómo y con qué resultado. Pruebas hechas el 3
 | Sin scroll, todo tipo de ventanas | Chrome, 786 tamaños de ventana × 13 pantallas × 3 idiomas, 30 654 medidas | 0 con scroll |
 | Sin scroll al cambiar el tamaño de la ventana | Listado de proyectos, 166 cambios seguidos sin recargar | 0 con scroll |
 | Sin scroll si la fuente no carga | Chrome con dos fuentes de reserva, 1872 estados | 0 con scroll |
+| Sin scroll con JavaScript desactivado | Las 4 páginas en los 6 tamaños | 0 con scroll, y el aviso se ve siempre |
 | Sin scroll en otros navegadores | Firefox, 16 tamaños y 1388 estados; WebKit, 17 tamaños y 1490 estados | 0 con scroll |
 | Zoom del navegador | Del 125 al 400 % en pantallas de 1366 y 1920 px, 224 estados | 0 con scroll horizontal, 0 con contenido perdido |
 | Letra ampliada | Al 150 y al 200 %, en los 6 tamaños, 84 estados | 0 con scroll horizontal, 0 con contenido perdido |
 | Funcionamiento | 198 comprobaciones de enlaces, teclado, foco, formulario, filtros e idioma | 0 fallos |
 | Pantalla táctil | 14 comprobaciones con toques | 0 fallos |
 | Parpadeo al pasar el ratón | 15 botones y tarjetas, con el cursor en el borde inferior | 0 con parpadeo |
+| Saltos al cargar (CLS) | Con una conexión lenta: primera visita, 40 medidas; segunda visita en castellano y catalán, 72 medidas | Máximo 0,07 la primera vez y 0 la segunda (es bueno por debajo de 0,1) |
 | Accesibilidad | axe-core con las reglas de WCAG 2.2 AA, 22 estados | 0 infracciones |
 | HTML y SVG | Validador del W3C | 0 errores, 0 avisos |
 | Lighthouse | 4 páginas, en móvil y en escritorio | 100 en accesibilidad, buenas prácticas y SEO |

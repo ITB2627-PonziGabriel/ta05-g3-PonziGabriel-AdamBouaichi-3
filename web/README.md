@@ -88,7 +88,7 @@ main
 
 El árbol completo, con todas las etiquetas y el motivo de cada una, está en [`docs/arbre-etiquetes.svg`](../docs/arbre-etiquetes.svg) y en [`docs/arbre-etiquetes.md`](../docs/arbre-etiquetes.md). El boceto está en [`docs/esbos.svg`](../docs/esbos.svg).
 
-Solo hay `div` donde ninguna etiqueta semántica encaja: las capas de la escena 3D y los grupos de pestañas, que llevan su `role`.
+Solo hay `div` donde ninguna etiqueta semántica encaja: las capas de la escena 3D, las rejillas que colocan tarjetas y campos, y los grupos de pestañas, que llevan su `role`.
 
 ## Diseño sin scroll
 
@@ -123,7 +123,7 @@ document.documentElement.scrollHeight <= innerHeight   // true: no hay scroll
 - **Aspecto:** neón sobre negro. El cian marca los enlaces y el naranja, los avisos y lo que está activo. La fuente es Rajdhani.
 - **Botones:** los enlaces a cada proyecto parecen botones, y al pasar por encima se rellenan y se elevan. Una franja invisible debajo evita que parpadeen en el borde.
 - **Imágenes ligeras:** la escena está en WebP, con una copia en PNG para navegadores antiguos. El móvil recibe una versión de 1000 px que pesa casi la mitad.
-- **Carga sin saltos:** el HTML ya trae los textos en inglés, y la fuente de reserva ocupa lo mismo que Rajdhani. Cuando llegan la fuente y JavaScript, el contenido apenas se mueve: el CLS más alto medido es 0,05, y por debajo de 0,1 se considera bueno.
+- **Carga sin saltos:** el HTML ya trae los textos en inglés, y la fuente de reserva ocupa lo mismo que Rajdhani. Cuando llegan la fuente y JavaScript, el contenido apenas se mueve: el CLS más alto medido es 0,07, y por debajo de 0,1 se considera bueno.
 - **Adaptación:** en vertical, la escena va arriba y el contenido debajo. En móvil horizontal, la escena va a la izquierda. Los cortes se miden en `em`, así que también responden a quien agranda la letra.
 
 ## Accesibilidad
@@ -215,7 +215,7 @@ El detalle, y la relación entre cada requisito y su prueba, están en [`docs/in
 ## Limitaciones conocidas
 
 - El formulario es una demostración: comprueba los datos, pero no los envía. Para enviarlos hace falta un servidor.
-- Sin JavaScript solo se leen los textos en inglés y un aviso. La pizza, el listado y el contacto lo necesitan.
+- Sin JavaScript se ven la pizza y los textos en inglés, con un aviso en el pie. Para elegir porciones, ver el listado o abrir el contacto hace falta activarlo.
 - En móvil y en ventanas pequeñas no se muestra el bloque «Perfil». Los mismos datos están en la porción 7.
 - No se ha probado en Safari sobre un Mac o un iPhone. Sí en WebKit, su motor, pero en una versión para Windows que no dibuja en 3D.
 - La imagen que se muestra al compartir el enlace (`og:image`) usa una ruta relativa, y algunas redes sociales piden la dirección completa.
