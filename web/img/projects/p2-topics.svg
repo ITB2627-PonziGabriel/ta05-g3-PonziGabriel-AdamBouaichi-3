@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Rajdhani,'Segoe UI',Roboto,Arial,sans-serif" font-weight="600">
+<title>Diagram of the MQTT topics and messages</title>
+<defs><radialGradient id="a" cx=".15" cy=".05" r="1"><stop offset="0" stop-color="#0b3a66"/><stop offset=".6" stop-color="#04101f"/></radialGradient><pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#27f0ff" stroke-opacity=".07"/></pattern></defs>
+<rect width="1280" height="720" fill="url(#a)"/><rect width="1280" height="720" fill="url(#g)"/>
+
+<text x="70" y="100" font-size="40" fill="#aef6ff" font-weight="700" letter-spacing="3">MQTT TOPICS</text>
+<g font-size="27" fill="#ff8a1f"><text x="100" y="170">TOPIC</text><text x="650" y="170">MESSAGE</text><text x="1185" y="170" text-anchor="end">WHO SENDS IT</text></g>
+<rect x="70" y="195" width="1140" height="86" fill="#051632" stroke="#7df6ff" stroke-opacity=".6" stroke-width="2"/><text x="100" y="249" font-size="33" fill="#7df6ff" font-family="Consolas,monospace">lab/room-101/climate</text><text x="650" y="249" font-size="31" fill="#e8f6ff" font-family="Consolas,monospace">{"t":23.4,"h":48}</text><text x="1185" y="249" font-size="28" fill="#9cc0dd" text-anchor="end">ESP32, every 5 s</text>
+<rect x="70" y="300" width="1140" height="86" fill="#051632" stroke="#ffb066" stroke-opacity=".6" stroke-width="2"/><text x="100" y="354" font-size="33" fill="#ffb066" font-family="Consolas,monospace">lab/room-101/relay</text><text x="650" y="354" font-size="31" fill="#e8f6ff" font-family="Consolas,monospace">"ON"</text><text x="1185" y="354" font-size="28" fill="#9cc0dd" text-anchor="end">web panel</text>
+<rect x="70" y="405" width="1140" height="86" fill="#051632" stroke="#3dff9a" stroke-opacity=".6" stroke-width="2"/><text x="100" y="459" font-size="33" fill="#3dff9a" font-family="Consolas,monospace">lab/room-101/status</text><text x="650" y="459" font-size="31" fill="#e8f6ff" font-family="Consolas,monospace">"online"</text><text x="1185" y="459" font-size="28" fill="#9cc0dd" text-anchor="end">ESP32, retained</text>
+<rect x="70" y="510" width="1140" height="86" fill="#051632" stroke="#c9b3ff" stroke-opacity=".6" stroke-width="2"/><text x="100" y="564" font-size="33" fill="#c9b3ff" font-family="Consolas,monospace">lab/+/climate</text><text x="650" y="564" font-size="31" fill="#e8f6ff" font-family="Consolas,monospace">subscription</text><text x="1185" y="564" font-size="28" fill="#9cc0dd" text-anchor="end">all rooms at once</text>
+<text x="70" y="664" font-size="28" fill="#9cc0dd">If a board drops, the broker publishes "offline" for it (MQTT last will).</text>
+
+</svg>
